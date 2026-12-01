@@ -129,6 +129,9 @@
   function receiveParentProgress(event) {
     if (event.origin !== window.location.origin || event.source !== window.parent) return;
     if (event.data?.type !== 'pal-scroll-story-progress' || typeof event.data.progress !== 'number') return;
+    if (event.data.brand === 'pal-fresh' || event.data.brand === 'frozzo') {
+      document.documentElement.dataset.brand = event.data.brand;
+    }
     updateProgress(event.data.progress);
   }
 

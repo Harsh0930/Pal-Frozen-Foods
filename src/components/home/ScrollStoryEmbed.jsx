@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useBrand } from '../../context/BrandThemeContext.jsx';
 
 export default function ScrollStoryEmbed() {
+  const { brand } = useBrand();
   const trackRef = useRef(null);
   const frameRef = useRef(null);
   const [shouldLoad, setShouldLoad] = useState(false);
@@ -36,7 +38,7 @@ export default function ScrollStoryEmbed() {
         ? Math.min(1, Math.max(0, -track.getBoundingClientRect().top / scrollDistance))
         : 0;
 
-      frame.contentWindow?.postMessage({ type: 'pal-scroll-story-progress', progress }, window.location.origin);
+      frame.contentWindow?.postMessage({ type: 'pal-scroll-story-progress', progress, brand }, window.location.origin);
     };
     const scheduleProgress = () => {
       if (!updateId) updateId = window.requestAnimationFrame(sendProgress);
@@ -53,7 +55,7 @@ export default function ScrollStoryEmbed() {
       frame.removeEventListener('load', scheduleProgress);
       if (updateId) window.cancelAnimationFrame(updateId);
     };
-  }, [shouldLoad]);
+  }, [brand, shouldLoad]);
 
   return <div className="scroll-story-embed-track" ref={trackRef}>
     {shouldLoad && <iframe

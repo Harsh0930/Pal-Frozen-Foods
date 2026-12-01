@@ -12,7 +12,7 @@ const theme = createTheme({
   },
   shape: { borderRadius: 16 },
   palette: {
-    primary: { main: '#6a9a1b' },
+    primary: { main: '#8BBA47' },
     secondary: { main: '#2487ac' },
     text: { primary: '#17251d', secondary: '#68756d' },
   },

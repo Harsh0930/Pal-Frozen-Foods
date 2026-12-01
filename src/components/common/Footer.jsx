@@ -11,6 +11,7 @@ import { useBrand } from '../../context/BrandThemeContext.jsx';
 
 const brandSocials = [
   {
+    key: 'pal-fresh',
     name: 'Pal Fresh',
     links: [
       ['Instagram', 'https://www.instagram.com/palfrozen/', Instagram],
@@ -20,6 +21,7 @@ const brandSocials = [
     ],
   },
   {
+    key: 'frozzo',
     name: 'Frozzo',
     links: [
       ['Instagram', 'https://www.instagram.com/frozzo_snacksandveggies/', Instagram],
@@ -40,10 +42,10 @@ export default function Footer() {
         <div className="quality-badges"><span>FSSAI</span><span>ISO 22000</span><span>HACCP</span></div>
       </div>
       <div><h3>Our brands</h3>
-        <Link className="footer-brand-link" to="/products?brand=pal-fresh"><span>Pal Fresh <ArrowOutwardRounded aria-hidden="true" /></span></Link>
-        <Link className="footer-brand-link" to="/products?brand=frozzo"><span>Frozzo <ArrowOutwardRounded aria-hidden="true" /></span></Link>
+        <Link className="footer-brand-link footer-brand-link-pal-fresh" to="/products?brand=pal-fresh"><span>Pal Fresh <ArrowOutwardRounded aria-hidden="true" /></span></Link>
+        <Link className="footer-brand-link footer-brand-link-frozzo" to="/products?brand=frozzo"><span>Frozzo <ArrowOutwardRounded aria-hidden="true" /></span></Link>
         <div className="footer-socials" aria-label="Follow our brands">
-          {brandSocials.map(({ name, links }) => <div className="footer-social-brand" key={name}>
+          {brandSocials.map(({ key, name, links }) => <div className={`footer-social-brand footer-social-brand-${key}`} key={key}>
             <span>{name}</span>
             <div className="footer-social-links">
               {links.map(([platform, url, Icon]) => <a key={platform} href={url} target="_blank" rel="noreferrer" aria-label={`${name} on ${platform}`} title={`${name} on ${platform}`}><Icon aria-hidden="true" /></a>)}
