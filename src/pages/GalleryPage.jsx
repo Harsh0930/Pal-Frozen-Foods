@@ -51,7 +51,19 @@ export default function GalleryPage() {
       </button>)}</div>
     </section>
     <Dialog open={Boolean(active)} onClose={() => setActive(null)} maxWidth="lg" fullWidth PaperProps={{ className: 'gallery-dialog' }}>
-      {active && <div className="lightbox"><IconButton className="lightbox-close" aria-label="Close gallery image" onClick={() => setActive(null)}>×</IconButton><button className="lightbox-nav lightbox-prev" aria-label="Previous image" onClick={() => move(-1)}>←</button><img src={imageUrl(active.image, 1800)} alt={active.title} /><button className="lightbox-nav lightbox-next" aria-label="Next image" onClick={() => move(1)}>→</button><div className="lightbox-caption"><span>{active.category}</span><h2>{active.title}</h2><small>{String(selectedIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</small></div></div>}
+      {active && <div className="lightbox">
+        <IconButton className="lightbox-close" aria-label="Close gallery image" onClick={() => setActive(null)}>×</IconButton>
+        <div className="lightbox-image-stage">
+          <button className="lightbox-nav lightbox-prev" aria-label="Previous image" onClick={() => move(-1)}>←</button>
+          <img src={imageUrl(active.image, 1800)} alt={active.title} />
+          <button className="lightbox-nav lightbox-next" aria-label="Next image" onClick={() => move(1)}>→</button>
+        </div>
+        <div className="lightbox-caption">
+          <span>{active.category}</span>
+          <h2>{active.title}</h2>
+          <small>{String(selectedIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</small>
+        </div>
+      </div>}
     </Dialog>
   </main>;
 }

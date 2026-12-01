@@ -18,6 +18,9 @@ const theme = createTheme({
   },
 });
 
+const initialLoadingScreen = document.getElementById('initial-loading-screen');
+const initialLoadingStartedAt = performance.now();
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ThemeProvider theme={theme}>
@@ -28,3 +31,15 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     </ThemeProvider>
   </React.StrictMode>,
 );
+
+if (initialLoadingScreen) {
+  const minimumVisibleTime = 420;
+  const fadeOutTime = 400;
+  window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+    const remainingTime = Math.max(0, minimumVisibleTime - (performance.now() - initialLoadingStartedAt));
+    window.setTimeout(() => {
+      initialLoadingScreen.classList.add('is-hidden');
+      window.setTimeout(() => initialLoadingScreen.remove(), fadeOutTime);
+    }, remainingTime);
+  }));
+}
