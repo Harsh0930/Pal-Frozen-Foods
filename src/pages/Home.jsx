@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import AgricultureOutlined from '@mui/icons-material/AgricultureOutlined';
 import AcUnitRounded from '@mui/icons-material/AcUnitRounded';
 import ArrowDownwardRounded from '@mui/icons-material/ArrowDownwardRounded';
@@ -44,8 +45,10 @@ const heroBrands = [
     category: 'Vegetables',
     descriptor: 'FARM TO FREEZER',
     title: 'Everyday goodness.',
-    image: '/images/pal-fresh-home-hero.webp',
-    mobileImage: '/images/pal-fresh-home-hero-mobile.webp',
+    slides: [
+      { image: '/images/pal-fresh-home-hero.webp', mobileImage: '/images/pal-fresh-home-hero-mobile.webp' },
+      { image: imageUrl('photo-1518843875459-f738682238a6', 1800) },
+    ],
     alt: 'A vibrant bowl of fresh vegetables',
   },
   {
@@ -54,27 +57,75 @@ const heroBrands = [
     category: 'Snacks',
     descriptor: 'READY TO COOK',
     title: 'Good times, made easy.',
-    image: '/images/frozzo-home-hero.webp',
-    mobileImage: '/images/frozzo-home-hero-mobile.webp',
+    slides: [
+      { image: '/images/frozzo-home-hero.webp', mobileImage: '/images/frozzo-home-hero-mobile.webp' },
+      { image: imageUrl('photo-1573080496219-bb080dd4f877', 1800) },
+    ],
     alt: 'Golden crispy potato snacks ready to share',
+  },
+];
+
+const brandStrips = [
+  {
+    key: 'pal-fresh',
+    name: 'Pal Fresh',
+    phrases: ['PAL FRESH', 'FARM TO FREEZER', 'GOOD FOOD, READY WHEN YOU ARE'],
+  },
+  {
+    key: 'frozzo',
+    name: 'Frozzo',
+    phrases: ['FROZZO', 'GOOD TIMES, MADE EASY', 'READY-TO-COOK SNACKS'],
   },
 ];
 
 export default function Home() {
   const { brand, setBrand } = useBrand();
+  const prefersReducedMotion = useReducedMotion();
+  const [heroSlideIndex, setHeroSlideIndex] = useState(0);
   const foundHeroIndex = heroBrands.findIndex((heroBrand) => heroBrand.key === brand);
   const activeHeroIndex = foundHeroIndex < 0 ? 0 : foundHeroIndex;
   const activeHero = heroBrands[activeHeroIndex];
+  const activeBackground = activeHero.slides[heroSlideIndex % activeHero.slides.length];
+
+  useEffect(() => {
+    setHeroSlideIndex(0);
+  }, [activeHeroIndex]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return undefined;
+    const intervalId = window.setInterval(() => {
+      setHeroSlideIndex((index) => (index + 1) % activeHero.slides.length);
+    }, 7500);
+    return () => window.clearInterval(intervalId);
+  }, [activeHeroIndex, activeHero.slides.length, prefersReducedMotion]);
 
   return <main className="home-page">
-    <section className="home-hero" aria-labelledby="home-hero-heading" style={{ backgroundImage: `url(${activeHero.image})` }}>
+    <section className="home-hero" aria-labelledby="home-hero-heading">
+      <div className="home-hero-background" aria-hidden="true">
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={`${activeHero.key}-${heroSlideIndex}`}
+            className="home-hero-background-slide"
+            initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 1.035 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={prefersReducedMotion ? { duration: 0 } : {
+              opacity: { duration: 1.6, ease: 'easeInOut' },
+              scale: { duration: 7.5, ease: 'linear' },
+            }}
+          >
+            <picture>
+              {activeBackground.mobileImage && <source media="(max-width: 600px)" srcSet={activeBackground.mobileImage} />}
+              <img src={activeBackground.image} alt="" />
+            </picture>
+          </motion.div>
+        </AnimatePresence>
+      </div>
       <div className="hero-overlay" aria-hidden="true" />
       <div className="home-hero-copy">
-        <div className="hero-highlight">
-          <span className="eyebrow"><i /> GOOD FOOD FROM UTTARAKHAND</span>
-          <h1 id="home-hero-heading">Good food.<br /><em>Ready when you are.</em></h1>
-          <p>Farm-grown vegetables and feel-good snacks, frozen fresh in Uttarakhand.</p>
-        </div>
+        <span className="eyebrow"><i /> GOOD FOOD FROM UTTARAKHAND</span>
+        <h1 id="home-hero-heading">Good food.<br /><em>Ready when you are.</em></h1>
+        <p>Farm-grown vegetables and feel-good snacks, frozen fresh in Uttarakhand.</p>
         <div className="home-hero-actions">
           <Link to="/products" className="button-primary">Explore the range <ArrowOutwardRounded aria-hidden="true" /></Link>
           <Link className="home-hero-partner-link" to="/contact?tab=distributor">Partner with us <span aria-hidden="true">↗</span></Link>
@@ -105,6 +156,23 @@ export default function Home() {
           <strong>{value}</strong><h3>{label}</h3><p>{detail}</p>
         </article>)}
       </div>
+    </section>
+
+    <section className="home-brand-ribbons" aria-label="Pal Fresh and Frozzo brands">
+      {brandStrips.map(({ key, name, phrases }) => <div
+        className={`home-brand-ribbon home-brand-ribbon-${key}`}
+        key={key}
+        role="img"
+        aria-label={`${name}: ${phrases.join(', ')}`}
+      >
+        <div className="home-brand-ribbon-track" aria-hidden="true">
+          {[0, 1].map((copy) => <div className="home-brand-ribbon-copy" key={copy}>
+            {Array.from({ length: 2 }, (_, repeat) => <React.Fragment key={repeat}>
+              {phrases.map((phrase, index) => <span key={`${repeat}-${index}`}>{phrase}</span>)}
+            </React.Fragment>)}
+          </div>)}
+        </div>
+      </div>)}
     </section>
 
     <ScrollStoryEmbed />

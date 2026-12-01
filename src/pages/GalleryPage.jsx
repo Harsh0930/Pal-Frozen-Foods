@@ -31,11 +31,11 @@ export default function GalleryPage() {
         <p>Little glimpses of where the good stuff begins—and where it takes us.</p>
         <a className="gallery-hero-link" href="#gallery-collection">Explore the collection <span>↓</span></a>
       </div>
-      <div className="gallery-hero-visual">
+      <button className="gallery-hero-visual" type="button" aria-label={`Open photo: ${gallery[0].title}`} onClick={() => setActive({ ...gallery[0], index: 0 })}>
         <img src={imageUrl(gallery[0].image, 1500)} alt={gallery[0].title} />
         <span className="gallery-hero-tag"><i /> Grown with care</span>
         <div className="gallery-hero-caption"><small>FIELD NOTES · 01</small><b>Goodness starts in the fields</b></div>
-      </div>
+      </button>
     </section>
     <section className="gallery-collection" id="gallery-collection">
       <div className="gallery-collection-heading">

@@ -11,11 +11,10 @@ export default function PalFarms() {
       <section className="page-hero about-hero" style={{ backgroundImage: `url(${imageUrl('photo-1500382017468-9049fed747ef', 1600)})` }}>
         <div className="hero-overlay" aria-hidden="true" />
         <div className="page-hero-copy">
-          <div className="hero-highlight">
-            <span className="eyebrow">PAL FARMS</span>
-            <h1>Where good food<br />starts its journey.</h1>
-            <p>Our farms are the heart of everything we do. From soil to harvest, we tend every acre with care—so the vegetables that reach your freezer are as fresh as the day they were picked.</p>
-          </div>
+          <span className="eyebrow">PAL FARMS</span>
+          <h1>Where good food<br />starts its journey.</h1>
+          <p>Our farms are the heart of everything we do. From soil to harvest, we tend every acre with care—so the vegetables that reach your freezer are as fresh as the day they were picked.</p>
+          <Link className="page-hero-action" to="/products">Explore our harvest <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
 

@@ -30,9 +30,9 @@ export default function ContactPage() {
   const filteredFaqs = faqs.filter((faq) => (faqCategory === 'All topics' || faq.category === faqCategory) && `${faq.question} ${faq.answer}`.toLowerCase().includes(faqSearch.toLowerCase()));
   const filteredPositions = positions.filter((position) => department === 'All departments' || department === position.department);
   return <main className="contact-page">
-    <section className="contact-hero"><span className="eyebrow">WE’RE ALL EARS</span><h1>Let’s talk about<br /><em>the good stuff.</em></h1><p>A question, an idea, or a new adventure? We’re glad you’re here.</p></section>
+    <section className="contact-hero"><span className="eyebrow">WE’RE ALL EARS</span><h1>Let’s talk about<br /><em>the good stuff.</em></h1><p>A question, an idea, or a new adventure? We’re glad you’re here.</p><a className="contact-hero-action" href="#contact-content">Start a conversation <span aria-hidden="true">↓</span></a></section>
     <div className="contact-tabs" role="tablist" aria-label="Contact topics">{tabNames.map((name, index) => <button key={name} role="tab" aria-selected={activeTab === index} className={activeTab === index ? 'tab-active' : ''} onClick={() => setTab(index)}>{name}<span>0{index + 1}</span></button>)}</div>
-    <div className="contact-content" role="tabpanel">
+    <div className="contact-content" id="contact-content" role="tabpanel">
       {activeTab === 0 && <div className="contact-general">
         <div className="contact-intro"><span className="eyebrow">SAY HELLO</span><h2>We’d love to<br /><em>hear from you.</em></h2><p>Fill in a few details and our team will be in touch as soon as possible.</p>
           <div className="contact-detail"><span><EmailOutlined aria-hidden="true" /></span><div><small>EMAIL US</small><a href="mailto:marketing@smpalgroup.com">marketing@smpalgroup.com</a></div></div>

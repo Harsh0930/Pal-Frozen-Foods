@@ -8,11 +8,10 @@ export default function About() {
     <section className="page-hero about-hero" style={{ backgroundImage: `url(${imageUrl('photo-1500382017468-9049fed747ef', 1600)})` }}>
       <div className="hero-overlay" aria-hidden="true" />
       <div className="page-hero-copy">
-        <div className="hero-highlight">
-          <span className="eyebrow">A LITTLE ABOUT US</span>
-          <h1>Good food.<br /><em>Good feeling.</em></h1>
-          <p>We believe the best things in life should be easy to enjoy. That’s why we bring thoughtful sourcing and careful freezing together, for food that fits real life.</p>
-        </div>
+        <span className="eyebrow">A LITTLE ABOUT US</span>
+        <h1>Good food.<br /><em>Good feeling.</em></h1>
+        <p>We believe the best things in life should be easy to enjoy. That’s why we bring thoughtful sourcing and careful freezing together, for food that fits real life.</p>
+        <Link className="page-hero-action" to="/products">Meet the range <span aria-hidden="true">↗</span></Link>
       </div>
     </section>
     <section className="story-section section-pad">
