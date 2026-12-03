@@ -1,18 +1,20 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Dialog, IconButton } from '@mui/material';
 import { gallery } from '../data/gallery.js';
 import { imageUrl } from '../utils/imageUrl.js';
 export default function GalleryPage() {
   const [filter, setFilter] = useState('All');
   const [active, setActive] = useState(null);
-  const categories = ['All', ...new Set(gallery.map((item) => item.category))];
-  const items = gallery.map((item, index) => ({ ...item, index })).filter((item) => filter === 'All' || item.category === filter);
+  const categories = useMemo(() => ['All', ...new Set(gallery.map((item) => item.category))], []);
+  const items = useMemo(() => gallery
+    .map((item, index) => ({ ...item, index }))
+    .filter((item) => filter === 'All' || item.category === filter), [filter]);
   const selectedIndex = active ? items.findIndex((item) => item.index === active.index) : -1;
-  const move = (delta) => {
+  const move = useCallback((delta) => {
     if (!items.length) return;
     const next = (selectedIndex + delta + items.length) % items.length;
     setActive(items[next]);
-  };
+  }, [items, selectedIndex]);
   useEffect(() => {
     if (!active) return undefined;
     const onKey = (event) => {
@@ -22,7 +24,7 @@ export default function GalleryPage() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [active, selectedIndex, items.length]);
+  }, [active, move]);
   return <main className="gallery-page">
     <section className="gallery-hero">
       <div className="gallery-hero-copy">

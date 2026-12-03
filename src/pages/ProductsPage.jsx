@@ -3,31 +3,14 @@ import { Link, useSearchParams } from 'react-router-dom';
 import AcUnitRounded from '@mui/icons-material/AcUnitRounded';
 import ArrowOutwardRounded from '@mui/icons-material/ArrowOutwardRounded';
 import SearchRounded from '@mui/icons-material/SearchRounded';
+import { isBrand } from '../data/brands.js';
+import { productFilters } from '../data/productFilters.js';
 import { useBrand } from '../context/BrandThemeContext.jsx';
 import BrandLogo from '../components/common/BrandLogo.jsx';
 import BrandToggle from '../components/products/BrandToggle.jsx';
 import ProductCarousel from '../components/products/ProductCarousel.jsx';
 import ProductDialog from '../components/products/ProductDialog.jsx';
 import { products, productBrandInfo } from '../data/products.js';
-
-const productNameFilters = {
-  'pal-fresh': [
-    { id: 'all', label: 'All products', matches: () => true },
-    { id: 'corn', label: 'Corn', matches: (name, item) => item.category ? item.category === 'corn' : name.includes('corn') },
-    { id: 'peas', label: 'Peas', matches: (name, item) => item.category ? item.category === 'peas' : name.includes('peas') },
-    { id: 'greens', label: 'Greens', matches: (name, item) => item.category ? item.category === 'greens' : /broccoli|beans|okra|spinach/.test(name) },
-    { id: 'mix-veg', label: 'Mix Veg', matches: (name, item) => item.category ? item.category === 'mix-veg' : name.includes('mix veg') },
-    { id: 'soya-chaap', label: 'Soya Chaap', matches: (name, item) => item.category ? item.category === 'soya-chaap' : name.includes('soya chaap') },
-    { id: 'other', label: 'Other', matches: (name, item) => item.category ? item.category === 'other' : !/corn|peas|broccoli|beans|okra|spinach|mix veg|soya chaap/.test(name) },
-  ],
-  frozzo: [
-    { id: 'all', label: 'All products', matches: () => true },
-    { id: 'potato-snacks', label: 'Potato Snacks', matches: (name, item) => item.category ? item.category === 'potato-snacks' : /aloo|potato|fries/.test(name) },
-    { id: 'chinese', label: 'Chinese', matches: (name, item) => item.category ? item.category === 'chinese' : /momo|spring roll/.test(name) },
-    { id: 'prathas', label: 'Prathas', matches: (name, item) => item.category ? item.category === 'prathas' : name.includes('paratha') },
-    { id: 'other', label: 'Others', matches: (name, item) => item.category ? item.category === 'other' : false },
-  ],
-};
 
 export default function ProductsPage() {
   const { brand, setBrand } = useBrand();
@@ -37,17 +20,18 @@ export default function ProductsPage() {
   const [selected, setSelected] = useState(null);
   const requestedBrand = searchParams.get('brand');
   useEffect(() => {
-    if (requestedBrand === 'pal-fresh' || requestedBrand === 'frozzo') {
+    if (isBrand(requestedBrand)) {
       setBrand(requestedBrand);
       setQuery('');
       setNameFilter('all');
     }
   }, [requestedBrand, setBrand]);
-  const filters = productNameFilters[brand];
-  const activeFilter = filters.find((filter) => filter.id === nameFilter);
+  const filters = productFilters[brand];
+  const activeFilter = filters.find(({ id }) => id === nameFilter) || filters[0];
+  const normalizedQuery = query.toLowerCase();
   const listing = products.filter((item) => item.brand === brand)
-    .filter((item) => item.name.toLowerCase().includes(query.toLowerCase()))
-    .filter((item) => activeFilter.matches(item.name.toLowerCase(), item));
+    .filter((item) => item.name.toLowerCase().includes(normalizedQuery))
+    .filter((item) => activeFilter.category === null || item.category === activeFilter.category);
   const switchBrand = (value) => {
     setBrand(value);
     setQuery('');

@@ -1,26 +1,27 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+
+const findUnrevealed = (nodes) => {
+  const elements = new Set();
+  nodes.forEach((node) => {
+    if (!(node instanceof Element)) return;
+    if (node.matches('.reveal:not(.is-revealed)')) elements.add(node);
+    node.querySelectorAll('.reveal:not(.is-revealed)').forEach((element) => elements.add(element));
+  });
+  return elements;
+};
+
+const revealNodes = (nodes) => {
+  findUnrevealed(nodes).forEach((element) => element.classList.add('is-revealed'));
+};
+
 export default function ScrollReveal() {
   const location = useLocation();
+
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const root = document.getElementById('root');
     if (!root) return undefined;
-
-    const findUnrevealed = (nodes) => {
-      const elements = new Set();
-      nodes.forEach((node) => {
-        if (!(node instanceof Element)) return;
-        if (node.matches('.reveal:not(.is-revealed)')) elements.add(node);
-        node.querySelectorAll('.reveal:not(.is-revealed)').forEach((element) => elements.add(element));
-      });
-      return elements;
-    };
-    const revealNodes = (nodes) => {
-      findUnrevealed(nodes).forEach((element) => {
-        element.classList.add('is-revealed');
-      });
-    };
 
     if (reduced || !('IntersectionObserver' in window)) {
       revealNodes([root]);

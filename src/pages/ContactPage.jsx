@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Accordion, AccordionDetails, AccordionSummary, Dialog, DialogContent, IconButton, TextField } from '@mui/material';
 import AccessTimeOutlined from '@mui/icons-material/AccessTimeOutlined';
 import CallOutlined from '@mui/icons-material/CallOutlined';
@@ -8,30 +8,45 @@ import LocationOnOutlined from '@mui/icons-material/LocationOnOutlined';
 import SearchRounded from '@mui/icons-material/SearchRounded';
 import { faqs } from '../data/faqs.js';
 import { positions } from '../data/careers.js';
+
+const contactTabs = [
+  { id: 'general', label: 'General inquiry' },
+  { id: 'faq', label: 'FAQs' },
+  { id: 'distributor', label: 'Distributor' },
+  { id: 'careers', label: 'Careers' },
+];
+
 export default function ContactPage() {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const tabNames = ['General inquiry', 'FAQs', 'Distributor', 'Careers'];
-  const tabValues = ['general', 'faq', 'distributor', 'careers'];
-  const requested = new URLSearchParams(location.search).get('tab');
-  const activeTab = Math.max(0, tabValues.indexOf(requested));
-  const setTab = (index) => navigate(`/contact?tab=${tabValues[index]}`, { replace: true });
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedTab = searchParams.get('tab');
+  const activeTab = Math.max(0, contactTabs.findIndex(({ id }) => id === requestedTab));
+  const setTab = (id) => setSearchParams({ tab: id }, { replace: true });
   const [faqSearch, setFaqSearch] = useState('');
   const [faqCategory, setFaqCategory] = useState('All topics');
   const [notice, setNotice] = useState('');
+  const noticeTimeout = useRef(null);
   const [job, setJob] = useState(null);
   const [department, setDepartment] = useState('All departments');
+
+  useEffect(() => () => {
+    if (noticeTimeout.current !== null) window.clearTimeout(noticeTimeout.current);
+  }, []);
+
   const sendForm = (event, success) => {
     event.preventDefault();
+    if (noticeTimeout.current !== null) window.clearTimeout(noticeTimeout.current);
     setNotice(success);
     event.currentTarget.reset();
-    window.setTimeout(() => setNotice(''), 5000);
+    noticeTimeout.current = window.setTimeout(() => {
+      setNotice('');
+      noticeTimeout.current = null;
+    }, 5000);
   };
   const filteredFaqs = faqs.filter((faq) => (faqCategory === 'All topics' || faq.category === faqCategory) && `${faq.question} ${faq.answer}`.toLowerCase().includes(faqSearch.toLowerCase()));
   const filteredPositions = positions.filter((position) => department === 'All departments' || department === position.department);
   return <main className="contact-page">
     <section className="contact-hero"><span className="eyebrow">WE’RE ALL EARS</span><h1>Let’s talk about<br /><em>the good stuff.</em></h1><p>A question, an idea, or a new adventure? We’re glad you’re here.</p><a className="contact-hero-action" href="#contact-content">Start a conversation <span aria-hidden="true">↓</span></a></section>
-    <div className="contact-tabs" role="tablist" aria-label="Contact topics">{tabNames.map((name, index) => <button key={name} role="tab" aria-selected={activeTab === index} className={activeTab === index ? 'tab-active' : ''} onClick={() => setTab(index)}>{name}<span>0{index + 1}</span></button>)}</div>
+    <div className="contact-tabs" role="tablist" aria-label="Contact topics">{contactTabs.map(({ id, label }, index) => <button key={id} role="tab" aria-selected={activeTab === index} className={activeTab === index ? 'tab-active' : ''} onClick={() => setTab(id)}>{label}<span>0{index + 1}</span></button>)}</div>
     <div className="contact-content" id="contact-content" role="tabpanel">
       {activeTab === 0 && <div className="contact-general">
         <div className="contact-intro"><span className="eyebrow">SAY HELLO</span><h2>We’d love to<br /><em>hear from you.</em></h2><p>Fill in a few details and our team will be in touch as soon as possible.</p>

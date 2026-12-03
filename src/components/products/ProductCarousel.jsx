@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import ArrowBackIosNewRounded from '@mui/icons-material/ArrowBackIosNewRounded';
 import ArrowForwardIosRounded from '@mui/icons-material/ArrowForwardIosRounded';
 import { IconButton } from '@mui/material';
-import { brandNames } from '../../context/BrandThemeContext.jsx';
+import { brandNames } from '../../data/brands.js';
 import ProductTile from './ProductTile.jsx';
 
 export default function ProductCarousel({ brand, products, onOpen }) {

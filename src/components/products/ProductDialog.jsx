@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button, Dialog, DialogContent, IconButton } from '@mui/material';
-import { brandNames } from '../../context/BrandThemeContext.jsx';
+import { brandNames } from '../../data/brands.js';
 import { productBrandInfo } from '../../data/products.js';
 export default function ProductDialog({ product, onClose }) {
   const brandInfo = product ? productBrandInfo[product.brand] : null;

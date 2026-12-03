@@ -3,7 +3,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import AgricultureOutlined from '@mui/icons-material/AgricultureOutlined';
 import AcUnitRounded from '@mui/icons-material/AcUnitRounded';
 import ArrowDownwardRounded from '@mui/icons-material/ArrowDownwardRounded';
-import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
 import ArrowOutwardRounded from '@mui/icons-material/ArrowOutwardRounded';
 import LocalShippingOutlined from '@mui/icons-material/LocalShippingOutlined';
 import VerifiedOutlined from '@mui/icons-material/VerifiedOutlined';
