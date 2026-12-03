@@ -486,6 +486,7 @@ html[data-brand="frozzo"] .home-hero-stage-link:hover { color: var(--night); }
 .dialog-close.MuiIconButton-root { position: absolute; z-index: 2; top: 9px; right: 10px; width: 38px; height: 38px; background: rgba(255,255,255,.84); font-size: 27px; }
 .dialog-photo { min-width: 0; min-height: 410px; overflow: hidden; border-radius: 18px; background: transparent; }
 .dialog-photo img { display: block; width: 100%; height: 100%; min-height: 410px; padding: 0; object-fit: contain; }
+.dialog-photo-overview img { transform: scale(1.18); }
 .dialog-copy { min-width: 0; align-self: center; padding: 10px 0; }
 .dialog-copy .eyebrow { font-size: 11px; }
 .dialog-copy h2 { margin: 12px 0; font-size: 42px; font-weight: 600; }

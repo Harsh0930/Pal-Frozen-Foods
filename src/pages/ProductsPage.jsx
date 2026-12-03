@@ -13,18 +13,19 @@ import { products, productBrandInfo } from '../data/products.js';
 const productNameFilters = {
   'pal-fresh': [
     { id: 'all', label: 'All products', matches: () => true },
-    { id: 'corn', label: 'Corn', matches: (name) => name.includes('corn') },
-    { id: 'peas', label: 'Peas', matches: (name) => name.includes('peas') },
-    { id: 'greens', label: 'Greens', matches: (name) => /broccoli|beans|okra|spinach/.test(name) },
-    { id: 'other', label: 'Other', matches: (name) => !/corn|peas|broccoli|beans|okra|spinach/.test(name) },
+    { id: 'corn', label: 'Corn', matches: (name, item) => item.category ? item.category === 'corn' : name.includes('corn') },
+    { id: 'peas', label: 'Peas', matches: (name, item) => item.category ? item.category === 'peas' : name.includes('peas') },
+    { id: 'greens', label: 'Greens', matches: (name, item) => item.category ? item.category === 'greens' : /broccoli|beans|okra|spinach/.test(name) },
+    { id: 'mix-veg', label: 'Mix Veg', matches: (name, item) => item.category ? item.category === 'mix-veg' : name.includes('mix veg') },
+    { id: 'soya-chaap', label: 'Soya Chaap', matches: (name, item) => item.category ? item.category === 'soya-chaap' : name.includes('soya chaap') },
+    { id: 'other', label: 'Other', matches: (name, item) => item.category ? item.category === 'other' : !/corn|peas|broccoli|beans|okra|spinach|mix veg|soya chaap/.test(name) },
   ],
   frozzo: [
     { id: 'all', label: 'All products', matches: () => true },
-    { id: 'potato', label: 'Aloo / potato / fries', matches: (name) => /aloo|potato|fries/.test(name) },
-    { id: 'momo', label: 'Momos', matches: (name) => name.includes('momo') },
-    { id: 'paratha', label: 'Parathas', matches: (name) => name.includes('paratha') },
-    { id: 'nuggets', label: 'Nuggets', matches: (name) => name.includes('nugget') },
-    { id: 'other', label: 'Other', matches: (name) => !/aloo|potato|fries|momo|paratha|nugget/.test(name) },
+    { id: 'potato-snacks', label: 'Potato Snacks', matches: (name, item) => item.category ? item.category === 'potato-snacks' : /aloo|potato|fries/.test(name) },
+    { id: 'chinese', label: 'Chinese', matches: (name, item) => item.category ? item.category === 'chinese' : /momo|spring roll/.test(name) },
+    { id: 'prathas', label: 'Prathas', matches: (name, item) => item.category ? item.category === 'prathas' : name.includes('paratha') },
+    { id: 'other', label: 'Others', matches: (name, item) => item.category ? item.category === 'other' : false },
   ],
 };
 
@@ -46,7 +47,7 @@ export default function ProductsPage() {
   const activeFilter = filters.find((filter) => filter.id === nameFilter);
   const listing = products.filter((item) => item.brand === brand)
     .filter((item) => item.name.toLowerCase().includes(query.toLowerCase()))
-    .filter((item) => activeFilter.matches(item.name.toLowerCase()));
+    .filter((item) => activeFilter.matches(item.name.toLowerCase(), item));
   const switchBrand = (value) => {
     setBrand(value);
     setQuery('');

@@ -8,7 +8,7 @@ export default function ProductDialog({ product, onClose }) {
   return <Dialog open={Boolean(product)} onClose={onClose} maxWidth="md" fullWidth PaperProps={{ className: `product-dialog product-dialog-${product?.brand || ''}` }}>
     {product && <DialogContent className="dialog-content">
       <IconButton className="dialog-close" aria-label="Close product details" onClick={onClose}>×</IconButton>
-      <div className="dialog-photo"><img src={product.detailImage || product.image} alt={product.name} /></div>
+      <div className={`dialog-photo${product.detailImage ? '' : ' dialog-photo-overview'}`}><img src={product.detailImage || product.image} alt={product.name} /></div>
       <div className="dialog-copy">
         <span className="eyebrow">{brandInfo.title}</span>
         <h2>{product.name}</h2>
