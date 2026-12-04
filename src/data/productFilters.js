@@ -12,7 +12,7 @@ export const productFilters = {
     { id: 'all', label: 'All products', category: null },
     { id: 'potato-snacks', label: 'Potato Snacks', category: 'potato-snacks' },
     { id: 'chinese', label: 'Chinese', category: 'chinese' },
-    { id: 'prathas', label: 'Prathas', category: 'prathas' },
+    { id: 'prathas', label: 'Parathas', category: 'prathas' },
     { id: 'other', label: 'Others', category: 'other' },
   ],
 };

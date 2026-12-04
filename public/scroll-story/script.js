@@ -1,7 +1,9 @@
 (() => {
   const FRAME_COUNT = 275;
   const BACKGROUND = '#d8d8c8';
-  const BATCH_SIZE = 12;
+  const MAX_CONCURRENT = 4;
+  const FRAME_RADIUS = 12;
+  let pendingLoads = 0;
   const frames = new Array(FRAME_COUNT);
   const track = document.querySelector('.story-track');
   const canvas = document.getElementById('storyCanvas');
@@ -115,6 +117,7 @@
     progressTrack.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
     nav.classList.toggle('is-scrolled', progress > 0.005);
     updateChapter(progress);
+    requestFrames();
     requestRender();
   }
 
@@ -128,7 +131,7 @@
 
   function receiveParentProgress(event) {
     if (event.origin !== window.location.origin || event.source !== window.parent) return;
-    if (event.data?.type !== 'pal-scroll-story-progress' || typeof event.data.progress !== 'number') return;
+    if (event.data?.type !== 'pal-scroll-story-progress' || !Number.isFinite(event.data.progress)) return;
     if (event.data.brand === 'pal-fresh' || event.data.brand === 'frozzo') {
       document.documentElement.dataset.brand = event.data.brand;
     }
@@ -153,21 +156,32 @@
     });
   }
 
-  async function preloadFrames() {
-    for (let start = 0; start < FRAME_COUNT; start += BATCH_SIZE) {
-      const end = Math.min(start + BATCH_SIZE, FRAME_COUNT);
-      await Promise.all(Array.from({ length: end - start }, (_, offset) => loadFrame(start + offset)));
-      const loaded = end - failedFrames.length;
-      frameStatus.textContent = `Preparing the story... ${loaded}/${FRAME_COUNT}`;
+  // Load a small window around the requested frame, retaining one visible fallback.
+  // Scrolling directly to a later chapter no longer downloads every preceding frame.
+  function requestFrames() {
+    const center = Math.round(targetFrame);
+    const radius = reducedMotion ? 0 : FRAME_RADIUS;
+    const fallback = nearestReadyFrame(center);
+    for (let index = 0; index < FRAME_COUNT; index += 1) {
+      if (Math.abs(index - center) > radius && frames[index] !== fallback && frames[index]?.complete) {
+        frames[index] = undefined;
+      }
     }
-
-    if (failedFrames.length > 0) {
-      frameStatus.textContent = `${failedFrames.length} frame${failedFrames.length === 1 ? '' : 's'} could not load.`;
-      return;
+    const candidates = [center];
+    for (let distance = 1; distance <= radius; distance += 1) {
+      candidates.push(center + distance, center - distance);
     }
-
-    frameStatus.textContent = 'Story ready';
-    window.setTimeout(() => frameStatus.classList.add('is-complete'), 900);
+    for (const index of candidates) {
+      if (pendingLoads >= MAX_CONCURRENT) break;
+      if (index < 0 || index >= FRAME_COUNT || frames[index] || failedFrames.includes(index + 1)) continue;
+      pendingLoads += 1;
+      loadFrame(index).then(() => {
+        pendingLoads -= 1;
+        frameStatus.textContent = failedFrames.length ? 'Some story images could not load.' : 'Story ready';
+        frameStatus.classList.toggle('is-complete', failedFrames.length === 0);
+        requestFrames();
+      });
+    }
   }
 
   window.addEventListener('resize', resizeCanvas, { passive: true });
@@ -178,5 +192,5 @@
   }
   resizeCanvas();
   if (!isEmbedded) updateScrollState();
-  preloadFrames();
+  requestFrames();
 })();

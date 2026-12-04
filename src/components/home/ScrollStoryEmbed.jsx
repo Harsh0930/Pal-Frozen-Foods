@@ -1,15 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useBrand } from '../../context/BrandThemeContext.jsx';
+import { useReducedMotion } from 'framer-motion';
 
 export default function ScrollStoryEmbed() {
   const { brand } = useBrand();
+  const reducedMotion = useReducedMotion();
   const trackRef = useRef(null);
   const frameRef = useRef(null);
   const [shouldLoad, setShouldLoad] = useState(false);
 
   useEffect(() => {
     const track = trackRef.current;
-    if (!track) return undefined;
+    if (!track || reducedMotion) return undefined;
     if (!('IntersectionObserver' in window)) {
       setShouldLoad(true);
       return undefined;
@@ -23,12 +25,12 @@ export default function ScrollStoryEmbed() {
     }, { rootMargin: '100px 0px' });
     observer.observe(track);
     return () => observer.disconnect();
-  }, []);
+  }, [reducedMotion]);
 
   useEffect(() => {
     const track = trackRef.current;
     const frame = frameRef.current;
-    if (!shouldLoad || !track || !frame) return undefined;
+    if (reducedMotion || !shouldLoad || !track || !frame) return undefined;
 
     let updateId = 0;
     const sendProgress = () => {
@@ -55,7 +57,11 @@ export default function ScrollStoryEmbed() {
       frame.removeEventListener('load', scheduleProgress);
       if (updateId) window.cancelAnimationFrame(updateId);
     };
-  }, [brand, shouldLoad]);
+  }, [brand, shouldLoad, reducedMotion]);
+
+  if (reducedMotion) return <div className="scroll-story-still">
+    <img src="/scroll-story/frames/ezgif-frame-001.jpg" alt="From the field to your freezer" loading="lazy" />
+  </div>;
 
   return <div className="scroll-story-embed-track" ref={trackRef}>
     {shouldLoad && <iframe

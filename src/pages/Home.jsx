@@ -201,7 +201,7 @@ export default function Home() {
           <div className="brand-card-content">
             <span>FROZEN VEGETABLES</span><h3>Pal Fresh</h3>
             <p>For a sabzi, pulao or soup without the chopping. Open the bag, cook what you need and put the rest back.</p>
-            <ul><li>Green peas, sweet corn and baby corn</li><li>Mixed vegetables and cut beans</li><li>Cauliflower, broccoli, okra and spinach</li><li>Soya chaap and French fries</li></ul>
+            <ul><li>Green peas, sweet corn and baby corn</li><li>Mixed vegetables and cut beans</li><li>Cauliflower, broccoli, okra and spinach</li><li>Soya chaap and leafy vegetables</li></ul>
             <Link to="/products?brand=pal-fresh">See the Pal Fresh range <ArrowOutwardRounded aria-hidden="true" /></Link>
           </div>
           <span className="brand-card-index">01 / PAL FRESH</span>
@@ -211,7 +211,7 @@ export default function Home() {
           <div className="brand-card-content">
             <span>FROZEN SNACKS · EST. 2021</span><h3>Frozzo</h3>
             <p>Ready-to-cook and ready-to-eat bites bring Indian flavours and vegetables to quick cravings and party platters.</p>
-            <ul><li>Veg, soya and paneer momos</li><li>Spring rolls and veg patties</li><li>Crispy aloo tikki and hash browns</li><li>Samosas and veg Manchurian</li></ul>
+            <ul><li>Veg momos and spring rolls</li><li>Veg patties and veggie stix</li><li>Crispy aloo tikki and French fries</li><li>Parathas, nuggets and hara bhara kebab</li></ul>
             <Link to="/products?brand=frozzo">Meet the Frozzo range <ArrowOutwardRounded aria-hidden="true" /></Link>
           </div>
           <span className="brand-card-index">02 / FROZZO</span>

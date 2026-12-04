@@ -56,6 +56,6 @@ export default function Footer() {
       <div><h3>Explore</h3><Link to="/about">About us</Link><Link to="/gallery">Gallery</Link><Link to="/privacy-policy">Privacy policy</Link></div>
       <div><h3>Let’s grow together</h3><Link to="/contact?tab=faq">FAQs</Link><Link to="/contact?tab=distributor">Become a distributor</Link><Link to="/contact?tab=careers">Careers</Link><a href="mailto:marketing@smpalgroup.com">marketing@smpalgroup.com</a><a href="tel:+919045599277">+91 9045599277</a><address className="footer-address">Palam City, Devalchaur,<br />Rampur Road, Haldwani - <a href="https://www.wikidata.org/wiki/Q1499" target="_blank" rel="noreferrer">Uttarakhand</a> 263139</address></div>
     </div>
-    <div className="footer-bottom"><span>© {new Date().getFullYear()} Pal Frozen Foods. Made for good days.</span><button className="footer-back-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span>Back to top</span><i><KeyboardArrowUpRounded aria-hidden="true" /></i></button><span>Rooted in goodness. Ready when you are.</span></div>
+    <div className="footer-bottom"><span>© {new Date().getFullYear()} Pal Frozen Foods. Made for good days.</span><button className="footer-back-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}><span>Back to top</span><i><KeyboardArrowUpRounded aria-hidden="true" /></i></button><span>Rooted in goodness. Ready when you are.</span></div>
   </footer>;
 }

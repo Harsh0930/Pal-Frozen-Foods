@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import ArrowOutwardRounded from '@mui/icons-material/ArrowOutwardRounded';
 import CloseRounded from '@mui/icons-material/CloseRounded';
@@ -22,6 +22,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef(null);
   const location = useLocation();
   const { setBrand } = useBrand();
   useEffect(() => {
@@ -38,6 +39,17 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      setOpenDropdown(null);
+      menuButtonRef.current?.focus();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
   return <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
     <div className="nav-wrap">
       <BrandMark />
@@ -64,18 +76,19 @@ export default function Navbar() {
         ))}
       </nav>
       <Link to="/contact?tab=distributor" className="nav-cta">Become a partner <ArrowOutwardRounded aria-hidden="true" /></Link>
-      <button className={`menu-toggle${menuOpen ? ' menu-open' : ''}`} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+      <button ref={menuButtonRef} aria-controls="mobile-navigation" className={`menu-toggle${menuOpen ? ' menu-open' : ''}`} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
         {menuOpen ? <CloseRounded /> : <MenuRounded />}
       </button>
     </div>
-      {menuOpen && <nav className="mobile-nav" aria-label="Mobile navigation">
+      {menuOpen && <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
         {navItems.map((item) => {
           if (isDropdown(item)) {
             return (
-              <div key={item.label} className={`mobile-dropdown ${openDropdown === item.label ? 'mobile-dropdown-open' : ''}`} onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}>
+              <div key={item.label} className={`mobile-dropdown ${openDropdown === item.label ? 'mobile-dropdown-open' : ''}`}>
               <NavLink to={item.href} onClick={() => setMenuOpen(false)}>{item.label}</NavLink>
+                <button type="button" className="mobile-submenu-toggle" aria-label={`Related links for ${item.label}`} aria-expanded={openDropdown === item.label} aria-controls="mobile-about-links" onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}>{openDropdown === item.label ? '−' : '+'}</button>
                 {openDropdown === item.label && (
-                  <ul className="mobile-dropdown-menu">
+                  <ul id="mobile-about-links" className="mobile-dropdown-menu">
                   {item.items.map(({ label, href }) => <li key={href}>
                     {isExternalLink(href) ? (
                       <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>

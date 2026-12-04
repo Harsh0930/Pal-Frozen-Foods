@@ -7,6 +7,9 @@ import BrandGreeting from './components/common/BrandGreeting.jsx';
 import ContactBot from './components/common/ContactBot.jsx';
 import ScrollReveal from './components/common/ScrollReveal.jsx';
 import Home from './pages/Home.jsx';
+import NotFound from './pages/NotFound.jsx';
+import PageMetadata from './components/common/PageMetadata.jsx';
+import PageErrorBoundary from './components/common/PageErrorBoundary.jsx';
 const About = lazy(() => import('./pages/About.jsx'));
 const PalFarms = lazy(() => import('./pages/PalFarms.jsx'));
 const ProductsPage = lazy(() => import('./pages/ProductsPage.jsx'));
@@ -19,9 +22,11 @@ export default function App() {
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [location.pathname]);
 
   return <BrandProvider>
+    <PageMetadata />
     <ScrollReveal />
     <Navbar />
-    <Suspense fallback={null}>
+    <PageErrorBoundary key={location.pathname}>
+    <Suspense fallback={<main className="status-page" role="status">Loading page…</main>}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -30,9 +35,10 @@ export default function App() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
     </Suspense>
+    </PageErrorBoundary>
     <Footer />
     <BrandGreeting />
     <ContactBot />

@@ -33,7 +33,7 @@ export default function GalleryPage() {
         <p>Little glimpses of where the good stuff begins—and where it takes us.</p>
         <a className="gallery-hero-link" href="#gallery-collection">Explore the collection <span>↓</span></a>
       </div>
-      <button className="gallery-hero-visual" type="button" aria-label={`Open photo: ${gallery[0].title}`} onClick={() => setActive({ ...gallery[0], index: 0 })}>
+      <button className="gallery-hero-visual" type="button" aria-label={`Open photo: ${gallery[0].title}`} onClick={() => { setFilter('All'); setActive({ ...gallery[0], index: 0 }); }}>
         <img src={imageUrl(gallery[0].image, 1500)} alt={gallery[0].title} />
         <span className="gallery-hero-tag"><i /> Grown with care</span>
         <div className="gallery-hero-caption"><small>FIELD NOTES · 01</small><b>Goodness starts in the fields</b></div>
@@ -52,7 +52,7 @@ export default function GalleryPage() {
         <img src={imageUrl(item.image, 1000)} alt={item.title} loading="lazy" /><span className="gallery-overlay"><small>{item.category}</small><b>{item.title}</b><i>↗</i></span>
       </button>)}</div>
     </section>
-    <Dialog open={Boolean(active)} onClose={() => setActive(null)} maxWidth="lg" fullWidth PaperProps={{ className: 'gallery-dialog' }}>
+    <Dialog aria-labelledby="gallery-dialog-title" open={Boolean(active)} onClose={() => setActive(null)} maxWidth="lg" fullWidth PaperProps={{ className: 'gallery-dialog' }}>
       {active && <div className="lightbox">
         <IconButton className="lightbox-close" aria-label="Close gallery image" onClick={() => setActive(null)}>×</IconButton>
         <div className="lightbox-image-stage">
@@ -62,7 +62,7 @@ export default function GalleryPage() {
         </div>
         <div className="lightbox-caption">
           <span>{active.category}</span>
-          <h2>{active.title}</h2>
+          <h2 id="gallery-dialog-title">{active.title}</h2>
           <small>{String(selectedIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</small>
         </div>
       </div>}

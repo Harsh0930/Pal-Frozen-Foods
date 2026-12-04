@@ -28,7 +28,7 @@ export default function ProductsPage() {
   }, [requestedBrand, setBrand]);
   const filters = productFilters[brand];
   const activeFilter = filters.find(({ id }) => id === nameFilter) || filters[0];
-  const normalizedQuery = query.toLowerCase();
+  const normalizedQuery = query.trim().toLowerCase();
   const listing = products.filter((item) => item.brand === brand)
     .filter((item) => item.name.toLowerCase().includes(normalizedQuery))
     .filter((item) => activeFilter.category === null || item.category === activeFilter.category);
@@ -50,10 +50,10 @@ export default function ProductsPage() {
         <p>{productBrandInfo[brand].description}</p>
       </section>
       <div className="catalog-toolbar">
-        <label className="search-field"><SearchRounded aria-hidden="true" /><input aria-label="Search products" placeholder="Find something good..." value={query} onChange={(event) => setQuery(event.target.value)} /><kbd>⌘ K</kbd></label>
+        <label className="search-field"><SearchRounded aria-hidden="true" /><input aria-label="Search products" placeholder="Find something good..." value={query} onChange={(event) => setQuery(event.target.value)} /></label>
       </div>
-      <div className="catalog-name-filters" role="group" aria-label="Filter products by name">
-        <span>Filter by name</span>
+      <div className="catalog-name-filters" role="group" aria-label="Filter products by category">
+        <span>Filter by category</span>
         {filters.map((filter) => <button
           key={filter.id}
           type="button"

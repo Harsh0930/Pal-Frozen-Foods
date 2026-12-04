@@ -11,13 +11,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <script>
       if (window.location.pathname === '/') {
-        const mobile = window.matchMedia('(max-width: 700px)').matches;
+        const mobile = window.matchMedia('(max-width: 600px)').matches;
         const preload = document.createElement('link');
         preload.rel = 'preload';
         preload.as = 'image';
         preload.href = mobile ? '/images/pal-fresh-home-hero-mobile.webp' : '/images/pal-fresh-home-hero.webp';
         preload.fetchPriority = 'high';
-        preload.media = mobile ? '(max-width: 700px)' : '(min-width: 701px)';
+        preload.media = mobile ? '(max-width: 600px)' : '(min-width: 601px)';
         document.head.appendChild(preload);
       }
     </script>
@@ -121,6 +121,7 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript><style>#initial-loading-screen { display: none; }</style><p>Please enable JavaScript to explore Pal Frozen Foods, or email <a href="mailto:marketing@smpalgroup.com">marketing@smpalgroup.com</a>.</p></noscript>
     <div id="initial-loading-screen" role="status" aria-live="polite" aria-label="Loading Pal Frozen Foods">
       <div class="initial-loading-content">
         <img class="initial-loading-mark" src="/pal-frozen-mark.png" alt="" />
