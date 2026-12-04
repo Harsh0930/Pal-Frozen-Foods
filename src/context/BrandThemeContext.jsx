@@ -1,11 +1,13 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { brandNames } from '../data/brands.js';
+import { useLocation } from 'react-router-dom';
 
 const BrandContext = createContext(null);
 export { brandNames };
 
 export function BrandProvider({ children }) {
-  const [brand, setBrand] = useState('pal-fresh');
+  const { pathname } = useLocation();
+  const [brand, setBrand] = useState(pathname.replace(/\/+$/, '') === '/products/frozzo' ? 'frozzo' : 'pal-fresh');
 
   useEffect(() => {
     document.documentElement.dataset.brand = brand;

@@ -1,105 +1,138 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import ArrowBackIosNewRounded from '@mui/icons-material/ArrowBackIosNewRounded';
-import ArrowForwardIosRounded from '@mui/icons-material/ArrowForwardIosRounded';
-import { IconButton } from '@mui/material';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import ArrowBackRounded from '@mui/icons-material/ArrowBackRounded';
+import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
+import ArrowOutwardRounded from '@mui/icons-material/ArrowOutwardRounded';
+import PauseRounded from '@mui/icons-material/PauseRounded';
+import PlayArrowRounded from '@mui/icons-material/PlayArrowRounded';
+import { useReducedMotion } from 'framer-motion';
 import { brandNames } from '../../data/brands.js';
-import ProductTile from './ProductTile.jsx';
+import { edgePath, makeGeo, pose, slatPath } from './conveyorGeometry';
+import './ProductConveyor.css';
 
-export default function ProductCarousel({ brand, products, onOpen }) {
-  const trackRef = useRef(null);
-  const [canGoBack, setCanGoBack] = useState(false);
-  const [canGoForward, setCanGoForward] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const productIds = products.map((product) => product.id).join('|');
+const wrap = (value, length) => ((value % length) + length) % length;
+const slotCount = 6;
 
-  const updateScrollState = useCallback(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const maxScroll = track.scrollWidth - track.clientWidth;
-    setCanGoBack(track.scrollLeft > 1);
-    setCanGoForward(maxScroll > 1 && track.scrollLeft < maxScroll - 1);
-    setProgress(maxScroll > 1 ? track.scrollLeft / maxScroll : 1);
-  }, []);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (track) track.scrollLeft = 0;
-    updateScrollState();
-    window.addEventListener('resize', updateScrollState);
-    return () => window.removeEventListener('resize', updateScrollState);
-  }, [productIds, updateScrollState]);
+export default function ProductCarousel({ brand, products, onOpen, dialogOpen }) {
+  const stage = useRef(null);
+  const pointer = useRef(null);
+  const dragged = useRef(false);
+  const reduced = useReducedMotion();
+  const [width, setWidth] = useState(600);
+  const [visible, setVisible] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [position, setPosition] = useState(0);
+  const [destination, setDestination] = useState(null);
+  const count = products.length;
+  const active = wrap(Math.round(position), count);
+  const product = products[active];
+  const geo = useMemo(() => makeGeo(width, slotCount, Math.min(198, width / 4.3), .68), [width]);
+  const belt = useMemo(() => edgePath(geo, geo.band * .46) + edgePath(geo, -geo.band * .46), [geo]);
+  const spacing = slotCount / Math.min(slotCount, count);
+  const running = count > 1 && playing && visible && !hovered && !dialogOpen;
 
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return undefined;
-
-    const handleWheel = (event) => {
-      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-
-      const maxScroll = track.scrollWidth - track.clientWidth;
-      const canMove = event.deltaY < 0 ? track.scrollLeft > 0 : track.scrollLeft < maxScroll;
-      if (maxScroll <= 0 || !canMove) return;
-
-      event.preventDefault();
-      track.scrollLeft += event.deltaY;
-    };
-
-    track.addEventListener('wheel', handleWheel, { passive: false });
-    return () => track.removeEventListener('wheel', handleWheel);
+    const element = stage.current;
+    const resize = new ResizeObserver(([entry]) => setWidth(Math.max(1, entry.contentRect.width)));
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    resize.observe(element);
+    observer.observe(element);
+    return () => { resize.disconnect(); observer.disconnect(); };
   }, []);
 
-  const move = (direction) => {
-    const track = trackRef.current;
-    const slide = track?.querySelector('.product-carousel-slide');
-    if (!track || !slide) return;
+  useEffect(() => { setPlaying(!reduced); }, [reduced]);
 
-    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
-    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-    track.scrollBy({
-      left: direction * (slide.getBoundingClientRect().width + gap),
-      behavior,
-    });
-  };
+  useEffect(() => {
+    if (destination === null && !running) return;
+    let frame;
+    let last = performance.now();
+    function tick(now) {
+      const delta = Math.min(now - last, 80);
+      last = now;
+      setPosition((value) => destination === null ? wrap(value + delta / 3600, count)
+        : value + (destination - value) * (1 - Math.exp(-delta / 85)));
+      frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [count, destination, running]);
 
-  return <div className={`product-carousel product-carousel-${brand}`}>
-    <div
-      className="product-carousel-track"
-      ref={trackRef}
-      role="region"
-      aria-label={`${brandNames[brand]} products`}
-      aria-roledescription="carousel"
-      aria-describedby="product-carousel-instructions"
-      tabIndex={0}
-      onScroll={updateScrollState}
-    >
-      {products.map((product) => <div className="product-carousel-slide" key={product.id}>
-        <ProductTile product={product} onOpen={onOpen} />
-      </div>)}
+  useEffect(() => {
+    if (destination !== null && Math.abs(destination - position) < .008) {
+      setPosition(wrap(destination, count));
+      setDestination(null);
+    }
+  }, [count, destination, position]);
+
+  function move(step) {
+    setPlaying(false);
+    const next = (destination ?? Math.round(position)) + step;
+    if (reduced) setPosition(wrap(next, count));
+    else setDestination(next);
+  }
+
+  function finishDrag(event) {
+    if (pointer.current?.id !== event.pointerId) return;
+    pointer.current = null;
+    if (dragged.current && !reduced) setDestination(Math.round(position));
+  }
+
+  return <section className="product-conveyor" aria-roledescription="carousel" aria-label={`${brandNames[brand]} products`}
+    onKeyDown={(event) => {
+      if (count > 1 && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+        event.preventDefault();
+        move(event.key === 'ArrowLeft' ? -1 : 1);
+      }
+    }}>
+    <div ref={stage} className="conveyor-stage" style={{ height: geo.height }}
+      onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
+      onPointerDown={(event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        dragged.current = false;
+        pointer.current = { x: event.clientX, start: position, id: event.pointerId };
+      }}
+      onPointerMove={(event) => {
+        const origin = pointer.current;
+        if (!origin || origin.id !== event.pointerId || count < 2) return;
+        const delta = event.clientX - origin.x;
+        if (!dragged.current && Math.abs(delta) < 7) return;
+        if (!dragged.current) event.currentTarget.setPointerCapture(event.pointerId);
+        dragged.current = true;
+        setPlaying(false);
+        setDestination(null);
+        setPosition(origin.start - delta / geo.pitch);
+      }}
+      onPointerUp={finishDrag} onPointerCancel={finishDrag}
+      onPointerLeave={(event) => { if (!dragged.current) finishDrag(event); }}
+      onClickCapture={(event) => { if (dragged.current && event.detail) event.stopPropagation(); }}>
+      <svg viewBox={`0 0 ${geo.width} ${geo.height}`} className="conveyor-belt" aria-hidden="true">
+        <path className="conveyor-rim" d={belt} fillRule="evenodd" transform={`translate(0 ${geo.side * .55})`} />
+        <path d={belt} fillRule="evenodd" />
+        <path className="conveyor-slats" d={slatPath(geo, position * spacing * geo.pitch)} />
+      </svg>
+      {products.map((item, index) => {
+        const distance = wrap(index - position + count / 2, count) - count / 2;
+        if (Math.abs(distance) > slotCount / 2) return null;
+        const point = pose(geo, geo.s / 2 - distance * spacing * geo.pitch, 0);
+        const fade = count > slotCount ? Math.min(1, (slotCount / 2 - Math.abs(distance)) * 3) : 1;
+        return <button key={item.id} type="button" className="conveyor-pack" tabIndex={-1}
+          aria-label={`View information about ${item.name}`} onClick={() => onOpen(item)}
+          style={{ width: geo.packSize, height: geo.packSize, left: point.x, bottom: geo.height - point.y,
+            transform: `translateX(-50%) scale(${point.scale})`, zIndex: Math.round(point.scale * 1000), opacity: fade }}>
+          <img src={item.browseImage} loading="lazy" alt="" draggable={false} />
+        </button>;
+      })}
     </div>
-    <span id="product-carousel-instructions" className="visually-hidden">Scroll horizontally, or use the up and down scroll wheel over the products to browse.</span>
-    <div className="product-carousel-footer">
-      <div className="carousel-progress" aria-hidden="true">
-        <span style={{ transform: `scaleX(${progress})` }} />
-      </div>
-      <div className="carousel-controls">
-        <IconButton
-          className="carousel-arrow"
-          aria-label={`Previous ${brandNames[brand]} products`}
-          disabled={!canGoBack}
-          onClick={() => move(-1)}
-        >
-          <ArrowBackIosNewRounded />
-        </IconButton>
-        <IconButton
-          className="carousel-arrow"
-          aria-label={`Next ${brandNames[brand]} products`}
-          disabled={!canGoForward}
-          onClick={() => move(1)}
-        >
-          <ArrowForwardIosRounded />
-        </IconButton>
-      </div>
+    <div className="conveyor-footer">
+      <button type="button" className="conveyor-detail" onFocus={() => setPlaying(false)} onClick={() => onOpen(product)}>
+        <small>{brandNames[brand]} · {active + 1} / {count}</small>
+        <strong>{product.name} <span aria-hidden="true" className="inline-icon"><ArrowOutwardRounded fontSize="inherit" /></span></strong>
+      </button>
+      {count > 1 && <div className="conveyor-controls" role="group" aria-label="Browse products">
+        <button type="button" aria-label="Previous product" onClick={() => move(-1)}><ArrowBackRounded fontSize="inherit" /></button>
+        <button type="button" aria-label={playing ? 'Pause conveyor' : 'Play conveyor'} onClick={() => setPlaying(!playing)}>{playing ? <PauseRounded fontSize="inherit" /> : <PlayArrowRounded fontSize="inherit" />}</button>
+        <button type="button" aria-label="Next product" onClick={() => move(1)}><ArrowForwardRounded fontSize="inherit" /></button>
+      </div>}
     </div>
-  </div>;
+  </section>;
 }

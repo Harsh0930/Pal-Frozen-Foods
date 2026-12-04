@@ -1,4 +1,6 @@
+import './HomeBrandSwitch.css';
 import React, { useEffect, useState } from 'react';
+import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import AgricultureOutlined from '@mui/icons-material/AgricultureOutlined';
 import AcUnitRounded from '@mui/icons-material/AcUnitRounded';
@@ -10,6 +12,9 @@ import { Link } from 'react-router-dom';
 import { faqs } from '../data/faqs.js';
 import { imageUrl } from '../utils/imageUrl.js';
 import ScrollStoryEmbed from '../components/home/ScrollStoryEmbed.jsx';
+import BrandRibbons from '../components/home/BrandRibbons.jsx';
+import DishOrbit from '../components/home/DishOrbit.jsx';
+import JourneyExplorer from '../components/home/JourneyExplorer.jsx';
 import { useBrand } from '../context/BrandThemeContext.jsx';
 
 const facts = [
@@ -22,10 +27,10 @@ const facts = [
 ];
 
 const journey = [
-  ['01', 'Grow', 'Our farming partners raise vegetables to quality standards agreed before planting.', <AgricultureOutlined aria-hidden="true" />],
-  ['02', 'Harvest', 'Crops are picked when ready and sent to our plant without long waits.', <VerifiedOutlined aria-hidden="true" />],
-  ['03', 'Freeze', 'At our Haldwani plant, vegetables are cleaned, cut and IQF-frozen so pieces stay loose.', <AcUnitRounded aria-hidden="true" />],
-  ['04', 'Deliver', 'Packs travel through our depots to shops, kitchens and distribution partners.', <LocalShippingOutlined aria-hidden="true" />],
+  { label: 'Grow', title: 'In the fields', frame: '001', Icon: AgricultureOutlined, description: 'Our farming partners raise vegetables to quality standards agreed before planting.' },
+  { label: 'Harvest', title: 'At harvest time', frame: '076', Icon: VerifiedOutlined, description: 'Crops are picked when ready and sent to our plant without long waits.' },
+  { label: 'Freeze', title: 'Inside the freezing plant', frame: '175', Icon: AcUnitRounded, description: 'At our Haldwani plant, vegetables are cleaned, cut and IQF-frozen so pieces stay loose.' },
+  { label: 'Deliver', title: 'On the road', frame: '250', Icon: LocalShippingOutlined, description: 'Packs travel through our depots to shops, kitchens and distribution partners.' },
 ];
 
 const reasons = [
@@ -61,19 +66,6 @@ const heroBrands = [
       { image: imageUrl('photo-1573080496219-bb080dd4f877', 1800) },
     ],
     alt: 'Golden crispy potato snacks ready to share',
-  },
-];
-
-const brandStrips = [
-  {
-    key: 'pal-fresh',
-    name: 'Pal Fresh',
-    phrases: ['PAL FRESH', 'FARM TO FREEZER', 'GOOD FOOD, READY WHEN YOU ARE'],
-  },
-  {
-    key: 'frozzo',
-    name: 'Frozzo',
-    phrases: ['FROZZO', 'GOOD TIMES, MADE EASY', 'READY-TO-COOK SNACKS'],
   },
 ];
 
@@ -114,8 +106,12 @@ export default function Home() {
             }}
           >
             <picture>
+              {activeBackground.mobileImage && <>
+                <source type="image/avif" media="(max-width: 600px)" srcSet={activeBackground.mobileImage.replace('.webp', '.avif')} />
+                <source type="image/avif" media="(min-width: 601px)" srcSet={activeBackground.image.replace('.webp', '.avif')} />
+              </>}
               {activeBackground.mobileImage && <source media="(max-width: 600px)" srcSet={activeBackground.mobileImage} />}
-              <img src={activeBackground.image} alt="" />
+              <img src={activeBackground.image} alt="" fetchpriority="high" />
             </picture>
           </motion.div>
         </AnimatePresence>
@@ -127,19 +123,18 @@ export default function Home() {
         <p>Farm-grown vegetables and feel-good snacks, frozen fresh in Uttarakhand.</p>
         <div className="home-hero-actions">
           <Link to="/products" className="button-primary">Explore the range <ArrowOutwardRounded aria-hidden="true" /></Link>
-          <Link className="home-hero-partner-link" to="/contact?tab=distributor">Partner with us <span aria-hidden="true">↗</span></Link>
+          <Link className="home-hero-partner-link" to="/contact?tab=distributor">Partner with us <span aria-hidden="true" className="inline-icon"><ArrowOutwardRounded fontSize="inherit" /></span></Link>
         </div>
-        <div className="home-hero-brand-picker" role="group" aria-label="Choose a product range">
+        <div className="hero-range-switch" data-range={activeHero.key} role="group" aria-label="Choose a product range">
           {heroBrands.map((brand, index) => <button
             aria-pressed={activeHeroIndex === index}
-            className={`home-hero-brand-option home-hero-brand-option-${brand.key}${activeHeroIndex === index ? ' is-active' : ''}`}
+            className="hero-range-choice"
             key={brand.key}
             onClick={() => setBrand(brand.key)}
             type="button"
           >
-            <span className="home-hero-brand-index">0{index + 1}</span>
-            <span className="home-hero-brand-copy"><strong>{brand.name}</strong><small>{brand.category}</small></span>
-            <ArrowOutwardRounded className="home-hero-brand-arrow" aria-hidden="true" />
+            <img src={`/images/${brand.key}-switch.webp`} alt="" width="44" height="44" />
+            <span className="hero-range-label"><strong>{brand.name}</strong><small>{brand.category}</small></span>
           </button>)}
         </div>
       </div>
@@ -157,22 +152,7 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="home-brand-ribbons" aria-label="Pal Fresh and Frozzo brands">
-      {brandStrips.map(({ key, name, phrases }) => <div
-        className={`home-brand-ribbon home-brand-ribbon-${key}`}
-        key={key}
-        role="img"
-        aria-label={`${name}: ${phrases.join(', ')}`}
-      >
-        <div className="home-brand-ribbon-track" aria-hidden="true">
-          {[0, 1].map((copy) => <div className="home-brand-ribbon-copy" key={copy}>
-            {Array.from({ length: 2 }, (_, repeat) => <React.Fragment key={repeat}>
-              {phrases.map((phrase, index) => <span key={`${repeat}-${index}`}>{phrase}</span>)}
-            </React.Fragment>)}
-          </div>)}
-        </div>
-      </div>)}
-    </section>
+    <BrandRibbons />
 
     <ScrollStoryEmbed />
 
@@ -182,42 +162,10 @@ export default function Home() {
         <h2 id="home-journey-heading">How do vegetables get from the field to your freezer?</h2>
         <p>It starts on the farm, not in the factory. We work with farming partners under contract, so we know what’s growing, when it will be ready and how it’s been looked after. That planning helps us freeze crops at their peak and keep supply steady through the year.</p>
       </div>
-      <div className="home-journey-grid">
-        {journey.map(([number, title, body, icon]) => <article className="home-journey-step reveal" key={number}>
-          <span className="home-journey-number">{number}</span><span className="home-journey-icon">{icon}</span>
-          <h3>{title}</h3><p>{body}</p>
-        </article>)}
-      </div>
+      <JourneyExplorer steps={journey} />
     </section>
 
-    <section className="home-brands section-pad" aria-labelledby="our-range">
-      <div className="home-brands-heading">
-        <div><span className="eyebrow">TWO BRANDS, ONE SIMPLE IDEA</span><h2 id="our-range">Meet Pal Fresh<br />and <em>Frozzo.</em></h2></div>
-        <p>Good food that’s easy to cook. Pick the range that suits your kitchen.</p>
-      </div>
-      <div className="brand-cards home-brand-cards">
-        <article className="brand-card brand-card-fresh home-brand-card reveal">
-          <img src={imageUrl('photo-1518843875459-f738682238a6', 1000)} alt="Freshly harvested peas and vegetables" loading="lazy" />
-          <div className="brand-card-content">
-            <span>FROZEN VEGETABLES</span><h3>Pal Fresh</h3>
-            <p>For a sabzi, pulao or soup without the chopping. Open the bag, cook what you need and put the rest back.</p>
-            <ul><li>Green peas, sweet corn and baby corn</li><li>Mixed vegetables and cut beans</li><li>Cauliflower, broccoli, okra and spinach</li><li>Soya chaap and leafy vegetables</li></ul>
-            <Link to="/products?brand=pal-fresh">See the Pal Fresh range <ArrowOutwardRounded aria-hidden="true" /></Link>
-          </div>
-          <span className="brand-card-index">01 / PAL FRESH</span>
-        </article>
-        <article className="brand-card brand-card-frozzo home-brand-card reveal">
-          <img src={imageUrl('photo-1573080496219-bb080dd4f877', 1000)} alt="A platter of golden potato snacks" loading="lazy" />
-          <div className="brand-card-content">
-            <span>FROZEN SNACKS · EST. 2021</span><h3>Frozzo</h3>
-            <p>Ready-to-cook and ready-to-eat bites bring Indian flavours and vegetables to quick cravings and party platters.</p>
-            <ul><li>Veg momos and spring rolls</li><li>Veg patties and veggie stix</li><li>Crispy aloo tikki and French fries</li><li>Parathas, nuggets and hara bhara kebab</li></ul>
-            <Link to="/products?brand=frozzo">Meet the Frozzo range <ArrowOutwardRounded aria-hidden="true" /></Link>
-          </div>
-          <span className="brand-card-index">02 / FROZZO</span>
-        </article>
-      </div>
-    </section>
+    <DishOrbit />
 
     <section className="home-reasons section-pad" aria-labelledby="home-reasons-heading">
       <div className="home-section-intro">
@@ -251,14 +199,14 @@ export default function Home() {
         <span className="eyebrow">ROOTED IN UTTARAKHAND</span><h2 id="home-group-heading">Part of <em>SM Pal Group.</em></h2>
         <p>Pal Frozen Foods grew out of SM Pal Group, a Haldwani-based business group working in Uttarakhand since 1982. Food is one chapter of that story. The group also works in stone, real estate, car dealerships, healthcare and education.</p>
         <p>For a buyer, that history means you’re dealing with a supplier that plans for the long run.</p>
-        <Link className="underlined-link" to="/about">More about our story <span>→</span></Link>
+        <Link className="underlined-link" to="/about">More about our story <span className="inline-icon"><ArrowForwardRounded fontSize="inherit" /></span></Link>
       </div>
     </section>
 
     <section className="home-faqs section-pad" id="faqs" aria-labelledby="home-faq-heading">
       <div className="home-faq-heading">
         <span className="eyebrow">A FEW THINGS YOU MAY BE WONDERING</span><h2 id="home-faq-heading">Frequently asked<br /><em>questions.</em></h2>
-        <Link className="underlined-link" to="/contact?tab=faq">Browse all FAQs <span>→</span></Link>
+        <Link className="underlined-link" to="/contact?tab=faq">Browse all FAQs <span className="inline-icon"><ArrowForwardRounded fontSize="inherit" /></span></Link>
       </div>
       <div className="home-faq-list">
         {faqs.map((faq, index) => <details className="home-faq-item" key={faq.question}>
@@ -275,7 +223,7 @@ export default function Home() {
       <div className="home-contact-copy">
         <span className="eyebrow">LET’S TALK SUPPLY</span><h2 id="contact">Talk to Pal<br />Frozen Foods.</h2>
         <p>Want to stock our range, supply your kitchen or become a distribution partner? Tell us what you need, how much and where, and our team will get back to you.</p>
-        <Link to="/contact" className="button-light">Send an enquiry <span>↗</span></Link>
+        <Link to="/contact" className="button-light">Send an enquiry <span className="inline-icon"><ArrowOutwardRounded fontSize="inherit" /></span></Link>
       </div>
       <div className="home-contact-address"><span className="home-contact-pin"><LocalShippingOutlined aria-hidden="true" /></span><span className="eyebrow">OUR HOME BASE</span><address>Pal Frozen Foods<br />Palam City, Devalchaur, Rampur Road<br />Haldwani - <a href="https://www.wikidata.org/wiki/Q1499" target="_blank" rel="noreferrer">Uttarakhand</a> 263139</address></div>
     </section>

@@ -1,0 +1,23 @@
+.product-conveyor { --belt: #e0ead6; --rim: #aec3a2; --ink: #194c31; color: var(--ink); }
+.range-directory { margin: 0 7% 3rem; padding: 1rem 0; border-block: 1px solid currentColor; }
+.range-directory summary { cursor: pointer; font-weight: 600; }
+.range-directory > div { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; margin-top: 1.25rem; }
+.range-directory h2 { margin-bottom: .5rem; font-size: 1.35rem; }
+.range-directory ul { padding-inline-start: 1.25rem; }
+.products-frozzo .product-conveyor { --belt: #113541; --rim: #286273; --ink: #d5f4f6; }
+.conveyor-stage { position: relative; isolation: isolate; touch-action: pan-y; cursor: grab; user-select: none; }
+.conveyor-stage:active { cursor: grabbing; }
+.conveyor-belt { position: absolute; width: 100%; height: auto; bottom: 0; left: 0; fill: var(--belt); stroke: var(--rim); stroke-width: 1; }
+.conveyor-rim { fill: var(--rim); }
+.conveyor-slats { fill: none; opacity: .45; }
+.conveyor-pack { position: absolute; padding: 0; margin: 0; background: transparent; border: 0; transform-origin: center bottom; cursor: pointer; }
+.conveyor-pack img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block; filter: drop-shadow(0 5px 3px #071b191c); }
+.conveyor-footer { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem 3rem; margin-top: .65rem; }
+.conveyor-detail { background: transparent; border: 0; text-align: left; cursor: pointer; color: inherit; padding: .25rem; }
+.conveyor-detail small { display: block; text-transform: uppercase; font-size: .72rem; letter-spacing: .12em; font-weight: 700; }
+.conveyor-detail strong { display: block; font-size: clamp(1.3rem, 2.5vw, 2.15rem); line-height: 1.2; letter-spacing: -.035em; }
+.conveyor-detail span { font-size: .65em; }
+.conveyor-controls { display: flex; gap: .5rem; }
+.conveyor-controls button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--rim); background: transparent; color: inherit; cursor: pointer; font-size: 1.25rem; }
+.conveyor-controls button:hover { background: var(--belt); }
+@media (max-width: 600px) { .conveyor-footer { flex-direction: column; } .conveyor-detail { text-align: center; } }

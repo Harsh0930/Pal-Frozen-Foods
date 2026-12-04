@@ -23,7 +23,7 @@ test('email drafts preserve Unicode, line breaks and URL punctuation without add
 });
 
 test('all known pages have distinct metadata and unknown paths are not indexable', () => {
-  assert.equal(new Set(Object.values(pageMetadata).map(([title]) => title)).size, 7);
+  assert.equal(new Set(Object.values(pageMetadata).map(([title]) => title)).size, Object.keys(pageMetadata).length);
   for (const path of Object.keys(pageMetadata)) {
     const result = getPageMetadata(path, 'https://example.com');
     assert.equal(result.canonical, `https://example.com${path}`);
@@ -40,7 +40,7 @@ test('every catalogue image exists and every product belongs to an available fil
   assert.equal(new Set(products.map(({ id }) => id)).size, products.length);
   for (const product of products) {
     assert.ok(productFilters[product.brand].some(({ category }) => category === product.category), product.id);
-    for (const url of [product.image, product.detailImage].filter(Boolean)) {
+    for (const url of [product.image, product.browseImage, product.detailImage].filter(Boolean)) {
       await access(new URL(`../public${decodeURIComponent(url)}`, import.meta.url));
     }
   }

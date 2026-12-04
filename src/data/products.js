@@ -21,6 +21,7 @@ const createProduct = ({ brand, image, detailImage, ...product }) => {
     ...product,
     brand,
     image: `${assetDirectory}/${image}`,
+    browseImage: `${assetDirectory}/${image}`.replace(/\/([^/]+)\.png$/i, '/thumbnails/$1.webp'),
     ...(detailImage ? { detailImage: `${assetDirectory}/details/${detailImage}` } : {}),
   };
 };

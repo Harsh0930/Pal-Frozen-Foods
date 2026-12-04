@@ -1,11 +1,21 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { defaultSiteUrl, getPageMetadata } from '../../data/pageMetadata.js';
+import { structuredData } from '../../data/structuredData.js';
 
 export default function PageMetadata() {
   const { pathname } = useLocation();
   useEffect(() => {
-    const meta = getPageMetadata(pathname, import.meta.env.VITE_SITE_URL || defaultSiteUrl);
+    const origin = import.meta.env.VITE_SITE_URL || defaultSiteUrl;
+    const meta = getPageMetadata(pathname, origin);
+    const schema = structuredData(pathname, origin);
+    const json = document.getElementById('page-schema') || document.createElement('script');
+    if (schema) {
+      json.id = 'page-schema';
+      json.type = 'application/ld+json';
+      json.textContent = JSON.stringify(schema);
+      if (!json.isConnected) document.head.appendChild(json);
+    } else json.remove();
     document.title = meta.title;
     const setMeta = (attribute, name, content) => {
       let element = document.head.querySelector(`meta[${attribute}="${name}"]`);

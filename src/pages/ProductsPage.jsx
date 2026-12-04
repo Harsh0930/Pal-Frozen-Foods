@@ -1,8 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import ArrowDownwardRounded from '@mui/icons-material/ArrowDownwardRounded';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import AcUnitRounded from '@mui/icons-material/AcUnitRounded';
 import ArrowOutwardRounded from '@mui/icons-material/ArrowOutwardRounded';
 import SearchRounded from '@mui/icons-material/SearchRounded';
+import CloseRounded from '@mui/icons-material/CloseRounded';
+import GridViewRounded from '@mui/icons-material/GridViewRounded';
+import ViewCarouselOutlined from '@mui/icons-material/ViewCarouselOutlined';
 import { isBrand } from '../data/brands.js';
 import { productFilters } from '../data/productFilters.js';
 import { useBrand } from '../context/BrandThemeContext.jsx';
@@ -10,22 +14,27 @@ import BrandLogo from '../components/common/BrandLogo.jsx';
 import BrandToggle from '../components/products/BrandToggle.jsx';
 import ProductCarousel from '../components/products/ProductCarousel.jsx';
 import ProductDialog from '../components/products/ProductDialog.jsx';
+import ProductTile from '../components/products/ProductTile.jsx';
 import { products, productBrandInfo } from '../data/products.js';
 
-export default function ProductsPage() {
-  const { brand, setBrand } = useBrand();
-  const [searchParams, setSearchParams] = useSearchParams();
+export default function ProductsPage({ range }) {
+  const { brand: themeBrand, setBrand } = useBrand();
+  const brand = range || themeBrand;
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const [nameFilter, setNameFilter] = useState('all');
   const [selected, setSelected] = useState(null);
+  const [view, setView] = useState('carousel');
   const requestedBrand = searchParams.get('brand');
   useEffect(() => {
-    if (isBrand(requestedBrand)) {
-      setBrand(requestedBrand);
+    if (range || isBrand(requestedBrand)) {
+      setBrand(range || requestedBrand);
+      if (!range) navigate(`/products/${requestedBrand}`, { replace: true });
       setQuery('');
       setNameFilter('all');
     }
-  }, [requestedBrand, setBrand]);
+  }, [requestedBrand, range, navigate, setBrand]);
   const filters = productFilters[brand];
   const activeFilter = filters.find(({ id }) => id === nameFilter) || filters[0];
   const normalizedQuery = query.trim().toLowerCase();
@@ -36,11 +45,11 @@ export default function ProductsPage() {
     setBrand(value);
     setQuery('');
     setNameFilter('all');
-    setSearchParams({ brand: value }, { replace: true });
+    navigate(`/products/${value}`);
   };
   return <main className={`products-page products-${brand}`}>
     <section className="products-hero">
-      <div className="products-hero-copy"><span className="eyebrow">A GOOD PLACE TO START</span><h1>Meet your<br /><em>new favourites.</em></h1><p>Good things for the everyday, the together, and everything in between.</p><a className="products-hero-action" href="#catalog">Browse the range <span aria-hidden="true">↓</span></a></div>
+      <div className="products-hero-copy"><span className="eyebrow">A GOOD PLACE TO START</span><h1>{range ? <>{range === 'frozzo' ? 'Frozzo' : 'Pal Fresh'}<br /><em>{range === 'frozzo' ? 'Frozen snacks' : 'Frozen vegetables'}</em></> : <>Meet your<br /><em>new favourites.</em></>}</h1><p>Good things for the everyday, the together, and everything in between.</p><a className="products-hero-action" href="#catalog">Browse the range <span aria-hidden="true" className="inline-icon"><ArrowDownwardRounded fontSize="inherit" /></span></a></div>
       <div className="products-hero-deco"><BrandLogo brand={brand} className="products-hero-logo" /><small>{brand === 'pal-fresh' ? 'NATURE, READY WHEN YOU ARE' : 'GOOD TIMES, STRAIGHT FROM THE FREEZER'}</small></div>
     </section>
     <div className="catalog" id="catalog">
@@ -50,7 +59,11 @@ export default function ProductsPage() {
         <p>{productBrandInfo[brand].description}</p>
       </section>
       <div className="catalog-toolbar">
-        <label className="search-field"><SearchRounded aria-hidden="true" /><input aria-label="Search products" placeholder="Find something good..." value={query} onChange={(event) => setQuery(event.target.value)} /></label>
+        <div className="search-field"><SearchRounded aria-hidden="true" /><input aria-label="Search products" placeholder="Find your next favourite..." value={query} onChange={(event) => setQuery(event.target.value)} />{query && <button type="button" className="search-clear" aria-label="Clear product search" onClick={() => setQuery('')}><CloseRounded /></button>}</div>
+        <div className="catalog-view-switch" role="group" aria-label="Catalogue layout">
+          <button type="button" aria-pressed={view === 'carousel'} onClick={() => setView('carousel')}><ViewCarouselOutlined aria-hidden="true" /><span>Browse</span></button>
+          <button type="button" aria-pressed={view === 'grid'} onClick={() => setView('grid')}><GridViewRounded aria-hidden="true" /><span>Grid</span></button>
+        </div>
       </div>
       <div className="catalog-name-filters" role="group" aria-label="Filter products by category">
         <span>Filter by category</span>
@@ -60,11 +73,14 @@ export default function ProductsPage() {
           className={nameFilter === filter.id ? 'filter-active' : ''}
           aria-pressed={nameFilter === filter.id}
           onClick={() => setNameFilter(filter.id)}
-        >{filter.label}</button>)}
+        >{filter.label}<span className="filter-count" aria-hidden="true">{products.filter((item) => item.brand === brand && (filter.category === null || item.category === filter.category)).length}</span></button>)}
       </div>
-      <div className="catalog-result"><span>{listing.length} {listing.length === 1 ? 'product' : 'products'}</span></div>
-      {listing.length > 0 ? <ProductCarousel brand={brand} products={listing} onOpen={setSelected} /> : <div className="empty-results"><span>⌕</span><h2>No matches just yet.</h2><p>Try another search to find your next favourite.</p><button className="text-link" onClick={() => { setQuery(''); setNameFilter('all'); }}>Clear filters ↗</button></div>}
+      <div className="catalog-result"><span role="status">{listing.length} {listing.length === 1 ? 'product' : 'products'} to discover</span>{(query || nameFilter !== 'all') && <button className="catalog-reset" onClick={() => { setQuery(''); setNameFilter('all'); }}>Reset filters</button>}</div>
+      {listing.length > 0 ? (view === 'grid' ? <div className="catalog-product-grid">{listing.map((product) => <ProductTile key={product.id} product={product} onOpen={setSelected} />)}</div> : <ProductCarousel key={listing.map((item) => item.id).join('|')} dialogOpen={Boolean(selected)} brand={brand} products={listing} onOpen={setSelected} />) : <div className="empty-results"><SearchRounded aria-hidden="true" /><h2>No matches just yet.</h2><p>Try another search to find your next favourite.</p><button className="text-link" onClick={() => { setQuery(''); setNameFilter('all'); }}>Clear filters</button></div>}
     </div>
+    <details className="range-directory"><summary>Browse the full product list</summary>
+      <div>{Object.entries(productBrandInfo).filter(([id]) => !range || range === id).map(([id]) => <section key={id}><h2><Link to={`/products/${id}`}>{id === 'frozzo' ? 'Frozzo frozen snacks' : 'Pal Fresh frozen vegetables'}</Link></h2><ul>{products.filter((item) => item.brand === id).map((item) => <li key={item.id}>{item.name}</li>)}</ul></section>)}</div>
+    </details>
     <section className="catalog-note"><AcUnitRounded aria-hidden="true" /><p>Looking for product or packaging details?<br /><b>Contact our team for current specifications.</b></p><Link to="/contact">Get in touch <i><ArrowOutwardRounded aria-hidden="true" /></i></Link></section>
     <ProductDialog product={selected} onClose={() => setSelected(null)} />
   </main>;

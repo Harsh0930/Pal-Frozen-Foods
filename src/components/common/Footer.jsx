@@ -42,8 +42,8 @@ export default function Footer() {
         <div className="quality-badges"><span>FSSAI</span><span>ISO 22000</span><span>HACCP</span></div>
       </div>
       <div><h3>Our brands</h3>
-        <Link className="footer-brand-link footer-brand-link-pal-fresh" to="/products?brand=pal-fresh"><span>Pal Fresh <ArrowOutwardRounded aria-hidden="true" /></span></Link>
-        <Link className="footer-brand-link footer-brand-link-frozzo" to="/products?brand=frozzo"><span>Frozzo <ArrowOutwardRounded aria-hidden="true" /></span></Link>
+        <Link className="footer-brand-link footer-brand-link-pal-fresh" to="/products/pal-fresh"><span>Pal Fresh <ArrowOutwardRounded aria-hidden="true" /></span></Link>
+        <Link className="footer-brand-link footer-brand-link-frozzo" to="/products/frozzo"><span>Frozzo <ArrowOutwardRounded aria-hidden="true" /></span></Link>
         <div className="footer-socials" aria-label="Follow our brands">
           {brandSocials.map(({ key, name, links }) => <div className={`footer-social-brand footer-social-brand-${key}`} key={key}>
             <span>{name}</span>

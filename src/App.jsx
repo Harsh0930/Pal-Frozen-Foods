@@ -19,19 +19,22 @@ const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy.jsx'));
 export default function App() {
   const location = useLocation();
 
-  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [location.pathname]);
+  const section = location.pathname.startsWith('/products/') ? '/products' : location.pathname;
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [section]);
 
   return <BrandProvider>
     <PageMetadata />
     <ScrollReveal />
     <Navbar />
-    <PageErrorBoundary key={location.pathname}>
+    <PageErrorBoundary key={section}>
     <Suspense fallback={<main className="status-page" role="status">Loading page…</main>}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/pal-farms" element={<PalFarms />} />
           <Route path="/products" element={<ProductsPage />} />
+          <Route path="/products/pal-fresh" element={<ProductsPage range="pal-fresh" />} />
+          <Route path="/products/frozzo" element={<ProductsPage range="frozzo" />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />

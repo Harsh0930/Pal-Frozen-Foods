@@ -4,7 +4,9 @@ import { useReducedMotion } from 'framer-motion';
 
 export default function ScrollStoryEmbed() {
   const { brand } = useBrand();
-  const reducedMotion = useReducedMotion();
+  const preference = useReducedMotion();
+  const [reducedMotion, setReducedMotion] = useState(false);
+  useEffect(() => { setReducedMotion(Boolean(preference)); }, [preference]);
   const trackRef = useRef(null);
   const frameRef = useRef(null);
   const [shouldLoad, setShouldLoad] = useState(false);

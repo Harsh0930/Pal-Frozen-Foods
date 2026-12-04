@@ -1,0 +1,51 @@
+﻿/* Navigation and page position */
+.reading-progress {position:absolute;inset:auto 0 -1px;height:3px;background:var(--lime);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.mobile-nav {max-height:calc(100dvh - 68px);overflow-y:auto}
+.site-header .nav-cta {gap:5px}
+.site-header .nav-cta:hover svg {transform:translate(2px,-2px)}
+
+.home-page .home-facts-grid {border:0;gap:12px}
+.home-page .home-fact {padding:20px;border:1px solid #dbe4d7;border-radius:16px;background:#f6f8f2}
+html[data-brand=frozzo] .home-page .home-fact strong {color:#225f70}
+.home-brand-card .brand-card-content a {min-height:44px;padding:9px 16px;border:1px solid #ffffff70;border-radius:24px;background:#06190db8}
+.home-brand-card .brand-card-content a:is(:hover,:focus-visible) {background:#fff;color:#173a29}
+
+/* Catalogue */
+.catalog .search-field {border-radius:14px;min-height:48px}
+.catalog .search-field:focus-within {outline:2px solid var(--product-accent);outline-offset:2px}
+.search-clear,.catalog-reset {color:var(--product-accent);border:0;background:none;cursor:pointer}
+.search-clear {display:grid;place-items:center;min-width:40px;height:44px}
+.catalog-reset {text-decoration:underline;font-weight:700}
+.catalog-view-switch {display:inline-flex;padding:4px;border:1px solid currentColor;border-radius:15px;color:var(--product-accent)}
+.catalog-view-switch button {display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 13px;border:0;border-radius:11px;background:none;color:inherit;cursor:pointer;font-weight:700}
+.catalog-view-switch button svg {width:19px}
+.catalog-view-switch button[aria-pressed=true] {background:var(--product-accent);color:white}
+.products-frozzo .catalog-view-switch button[aria-pressed=true] {color:#072730}
+.catalog-name-filters button {display:inline-flex;align-items:center;gap:8px}
+.filter-count {
+  min-width:2ch;
+  padding:2px 5px;
+  border-radius:999px;
+  background:rgb(127 127 127 / 15%);
+  color:inherit;
+  font:600 12px/1.25 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+  text-align:center;
+}
+.catalog-product-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}
+.carousel-browse-hint {font-size:13px}
+.catalog .product-carousel-track {padding-top:8px}
+.catalog .catalog-result {align-items:center;color:var(--product-accent)}
+/* Assistant */
+.contact-bot .contact-bot-toggle {display:inline-flex;gap:9px;width:auto;align-items:center;justify-content:center;padding:0 19px;border-radius:30px;font-weight:700}
+.contact-bot-header {background:linear-gradient(115deg,var(--forest),var(--forest-deep))}
+.contact-bot-topics button {display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px}
+.contact-bot-topics button svg {width:20px}
+.contact-bot-topics button span {margin-left:auto}
+.contact-bot-reset {border:0;background:transparent;color:var(--forest);padding:8px 16px 14px;text-decoration:underline;cursor:pointer}
+@media(max-width:600px){
+  .catalog-product-grid {gap:14px}
+  .catalog .search-field {flex-basis:100%}
+  .contact-bot .contact-bot-toggle {width:54px;padding:0}
+  .contact-bot-toggle span {display:none}
+}

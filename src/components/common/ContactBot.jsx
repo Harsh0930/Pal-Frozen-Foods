@@ -1,12 +1,16 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import AddRounded from '@mui/icons-material/AddRounded';
+import { Link, useLocation } from 'react-router-dom';
 import CloseRounded from '@mui/icons-material/CloseRounded';
 import ForumRounded from '@mui/icons-material/ForumRounded';
+import StorefrontOutlined from '@mui/icons-material/StorefrontOutlined';
+import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
+import MailOutlineRounded from '@mui/icons-material/MailOutlineRounded';
 
 const topics = [
-  { id: 'availability', label: 'Where can I buy your products?' },
-  { id: 'bulk', label: 'I’m interested in bulk orders' },
-  { id: 'team', label: 'How can I reach your team?' },
+  { id: 'availability', label: 'Find our products', Icon: StorefrontOutlined },
+  { id: 'bulk', label: 'Discuss a bulk order', Icon: Inventory2Outlined },
+  { id: 'team', label: 'Contact the team', Icon: MailOutlineRounded },
 ];
 
 function Reply({ topic }) {
@@ -22,9 +26,20 @@ function Reply({ topic }) {
 export default function ContactBot() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([]);
+  const toggleRef = useRef(null);
+  const closeRef = useRef(null);
+  const conversationRef = useRef(null);
+  const location = useLocation();
+  useEffect(() => { setOpen(false); }, [location.pathname, location.search]);
+  useEffect(() => { if (open) closeRef.current?.focus(); }, [open]);
+  useEffect(() => {
+    const conversation = conversationRef.current;
+    if (open && conversation) conversation.scrollTop = conversation.scrollHeight;
+  }, [messages, open]);
+  const close = () => { setOpen(false); toggleRef.current?.focus(); };
 
   const chooseTopic = (topic) => {
-    setMessages((current) => [...current, { ...topic, key: current.length, topic: topic.id }]);
+    setMessages((current) => current.at(-1)?.topic === topic.id ? current : [...current.slice(-5), { label: topic.label, topic: topic.id }]);
   };
 
   return <div className="contact-bot">
@@ -33,27 +48,30 @@ export default function ContactBot() {
       className="contact-bot-panel"
       aria-label="Pal Frozen Foods contact assistant"
       hidden={!open}
+      onKeyDown={(event) => { if (event.key === 'Escape') { event.stopPropagation(); close(); } }}
     >
       <header className="contact-bot-header">
         <span className="contact-bot-avatar" aria-hidden="true"><ForumRounded /></span>
-        <div><strong>Pal Assist</strong><small>Here to help</small></div>
-        <button className="contact-bot-close" type="button" aria-label="Close chat" onClick={() => setOpen(false)}>
+        <div><strong>A little help?</strong><small>Quick answers from Pal Assist</small></div>
+        <button ref={closeRef} className="contact-bot-close" type="button" aria-label="Close chat" onClick={close}>
           <CloseRounded aria-hidden="true" />
         </button>
       </header>
-      <div className="contact-bot-conversation" aria-live="polite">
-        <p className="contact-bot-message">Hi! What can I help you with today?</p>
-        {messages.map((message) => <React.Fragment key={message.key}>
+      <div ref={conversationRef} className="contact-bot-conversation" role="log" aria-label="Your questions and answers" aria-live="polite" aria-relevant="additions text">
+        <p className="contact-bot-message">Good food starts with a conversation. What would you like to know?</p>
+        {messages.map((message, index) => <React.Fragment key={`${index}-${message.topic}`}>
           <p className="contact-bot-message contact-bot-user-message">{message.label}</p>
           <p className="contact-bot-message"><Reply topic={message.topic} /></p>
         </React.Fragment>)}
       </div>
       <div className="contact-bot-topics" aria-label="Choose a topic">
-        {topics.map((topic) => <button key={topic.id} type="button" onClick={() => chooseTopic(topic)}>{topic.label}</button>)}
+        {topics.map((topic) => <button key={topic.id} type="button" onClick={() => chooseTopic(topic)}><topic.Icon aria-hidden="true" />{topic.label}<span aria-hidden="true" className="inline-icon"><AddRounded fontSize="inherit" /></span></button>)}
       </div>
+      {messages.length > 0 && <button className="contact-bot-reset" type="button" onClick={() => setMessages([])}>Start a new conversation</button>}
     </section>
     <button
       className="contact-bot-toggle"
+      ref={toggleRef}
       type="button"
       aria-label={open ? 'Close contact assistant' : 'Open contact assistant'}
       aria-expanded={open}
@@ -61,6 +79,7 @@ export default function ContactBot() {
       onClick={() => setOpen((isOpen) => !isOpen)}
     >
       {open ? <CloseRounded aria-hidden="true" /> : <ForumRounded aria-hidden="true" />}
+      <span>{open ? 'Close' : 'Let’s talk'}</span>
     </button>
   </div>;
 }

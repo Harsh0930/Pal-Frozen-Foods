@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import AddRounded from '@mui/icons-material/AddRounded';
+import RemoveRounded from '@mui/icons-material/RemoveRounded';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import ArrowOutwardRounded from '@mui/icons-material/ArrowOutwardRounded';
 import CloseRounded from '@mui/icons-material/CloseRounded';
@@ -23,6 +25,7 @@ export default function Navbar() {
   const [openDropdown, setOpenDropdown] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const menuButtonRef = useRef(null);
+  const progressRef = useRef(null);
   const location = useLocation();
   const { setBrand } = useBrand();
   useEffect(() => {
@@ -34,10 +37,18 @@ export default function Navbar() {
     }
   }, [location.pathname, location.search, setBrand]);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 40);
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0})`;
+    };
+    const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(update); };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); window.cancelAnimationFrame(frame); };
   }, []);
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -51,6 +62,7 @@ export default function Navbar() {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
   return <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
+    <span className="reading-progress" ref={progressRef} aria-hidden="true" />
     <div className="nav-wrap">
       <BrandMark />
       <nav className="desktop-nav" aria-label="Main navigation">
@@ -86,7 +98,7 @@ export default function Navbar() {
             return (
               <div key={item.label} className={`mobile-dropdown ${openDropdown === item.label ? 'mobile-dropdown-open' : ''}`}>
               <NavLink to={item.href} onClick={() => setMenuOpen(false)}>{item.label}</NavLink>
-                <button type="button" className="mobile-submenu-toggle" aria-label={`Related links for ${item.label}`} aria-expanded={openDropdown === item.label} aria-controls="mobile-about-links" onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}>{openDropdown === item.label ? '−' : '+'}</button>
+                <button type="button" className="mobile-submenu-toggle" aria-label={`Related links for ${item.label}`} aria-expanded={openDropdown === item.label} aria-controls="mobile-about-links" onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}>{openDropdown === item.label ? <RemoveRounded fontSize="inherit" /> : <AddRounded fontSize="inherit" />}</button>
                 {openDropdown === item.label && (
                   <ul id="mobile-about-links" className="mobile-dropdown-menu">
                   {item.items.map(({ label, href }) => <li key={href}>
