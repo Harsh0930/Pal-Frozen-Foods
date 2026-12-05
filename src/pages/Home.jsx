@@ -15,6 +15,7 @@ import { imageUrl } from '../utils/imageUrl.js';
 import ScrollStoryEmbed from '../components/home/ScrollStoryEmbed.jsx';
 import BrandRibbons from '../components/home/BrandRibbons.jsx';
 import DishOrbit from '../components/home/DishOrbit.jsx';
+import SupplyNetwork from '../components/home/SupplyNetwork.jsx';
 import JourneyExplorer from '../components/home/JourneyExplorer.jsx';
 import { useBrand } from '../context/BrandThemeContext.jsx';
 
@@ -193,6 +194,8 @@ export default function Home() {
         <article className="home-buyer reveal"><span>03</span><div><h3>Distributors, wholesalers and overseas buyers</h3><p>Bulk orders move through our depots, and international enquiries are handled through Pal Fresh Global Trading LLC. We also showcased our range at Gulfood 2025 in Dubai.</p></div><Link to="/contact?tab=distributor">Start a conversation <ArrowOutwardRounded aria-hidden="true" /></Link></article>
       </div>
     </section>
+
+    <SupplyNetwork />
 
     <section className="home-group section-pad" aria-labelledby="home-group-heading">
       <div className="home-group-image"><img src={imageUrl('photo-1500382017468-9049fed747ef', 1300)} alt="Green farmland in Uttarakhand" loading="lazy" /></div>

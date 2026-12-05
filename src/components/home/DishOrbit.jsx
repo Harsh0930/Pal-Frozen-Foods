@@ -2,8 +2,6 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import ArrowBackRounded from '@mui/icons-material/ArrowBackRounded';
 import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
 import ArrowOutwardRounded from '@mui/icons-material/ArrowOutwardRounded';
-import PauseRounded from '@mui/icons-material/PauseRounded';
-import PlayArrowRounded from '@mui/icons-material/PlayArrowRounded';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { brandNames } from '../../data/brands.js';
@@ -28,7 +26,6 @@ export default function DishOrbit() {
   const touch = useRef(null);
   const stage = useRef(null);
   const reduced = useReducedMotion();
-  const [playing, setPlaying] = useState(false);
   const [visible, setVisible] = useState(false);
   const [linkFocused, setLinkFocused] = useState(false);
   const dish = dishes[index];
@@ -36,7 +33,6 @@ export default function DishOrbit() {
   const move = useCallback((step) => {
     setSlide(([current]) => [(current + step + dishes.length) % dishes.length, Math.sign(step)]);
   }, []);
-  useEffect(() => { setPlaying(!reduced); }, [reduced]);
   useEffect(() => {
     let inView = !('IntersectionObserver' in window);
     const update = () => setVisible(inView && !document.hidden);
@@ -49,7 +45,7 @@ export default function DishOrbit() {
     update();
     return () => { observer?.disconnect(); document.removeEventListener('visibilitychange', update); };
   }, []);
-  const rotating = playing && visible && !linkFocused;
+  const rotating = !reduced && visible && !linkFocused;
   useEffect(() => {
     if (!rotating) return;
     const timer = window.setTimeout(() => move(1), 3000);
@@ -87,9 +83,6 @@ export default function DishOrbit() {
             transition={{ duration: reduced ? 0 : 0.55, ease: [0.22, 0.72, 0.28, 1] }} />
         </AnimatePresence>
       </div>
-      <button type="button" className="orbit-playback" aria-label={playing ? 'Pause dish slideshow' : 'Play dish slideshow'} onClick={() => setPlaying((value) => !value)}>
-        {playing ? <PauseRounded fontSize="inherit" /> : <PlayArrowRounded fontSize="inherit" />}
-      </button>
       <div className="orbit-picker" role="group" aria-label="Choose a featured dish">
         <button type="button" className="orbit-arrow" onClick={() => move(-1)} aria-label="Previous dish"><ArrowBackRounded fontSize="inherit" /></button>
         {dishes.map((item, i) => <button type="button" className="orbit-thumb" key={item.image}
