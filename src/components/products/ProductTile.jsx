@@ -11,7 +11,7 @@ export default function ProductTile({ product, onOpen, compact = false }) {
     <div className="product-info">
       <span className="product-category">{isFresh ? 'PAL FRESH' : 'FROZZO'}</span>
       <h3>{product.name}</h3>
-      <button className="text-link" onClick={() => onOpen(product)}>About this range <span className="inline-icon"><ArrowOutwardRounded fontSize="inherit" /></span></button>
+      <button className="text-link" onClick={() => onOpen(product)}>Product details <span className="inline-icon"><ArrowOutwardRounded fontSize="inherit" /></span></button>
     </div>
   </motion.article>;
 }

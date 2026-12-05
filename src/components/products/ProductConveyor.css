@@ -1,12 +1,8 @@
 .product-conveyor { --belt: #e0ead6; --rim: #aec3a2; --ink: #194c31; color: var(--ink); }
-.range-directory { margin: 0 7% 3rem; padding: 1rem 0; border-block: 1px solid currentColor; }
-.range-directory summary { cursor: pointer; font-weight: 600; }
-.range-directory > div { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; margin-top: 1.25rem; }
-.range-directory h2 { margin-bottom: .5rem; font-size: 1.35rem; }
-.range-directory ul { padding-inline-start: 1.25rem; }
 .products-frozzo .product-conveyor { --belt: #113541; --rim: #286273; --ink: #d5f4f6; }
 .conveyor-stage { position: relative; isolation: isolate; touch-action: pan-y; cursor: grab; user-select: none; }
 .conveyor-stage:active { cursor: grabbing; }
+.conveyor-expanded .conveyor-stage { margin-inline: -3vw; }
 .conveyor-belt { position: absolute; width: 100%; height: auto; bottom: 0; left: 0; fill: var(--belt); stroke: var(--rim); stroke-width: 1; }
 .conveyor-rim { fill: var(--rim); }
 .conveyor-slats { fill: none; opacity: .45; }

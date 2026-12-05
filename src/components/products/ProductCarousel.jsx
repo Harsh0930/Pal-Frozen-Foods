@@ -12,7 +12,7 @@ import './ProductConveyor.css';
 const wrap = (value, length) => ((value % length) + length) % length;
 const slotCount = 6;
 
-export default function ProductCarousel({ brand, products, onOpen, dialogOpen }) {
+export default function ProductCarousel({ brand, products, onOpen, dialogOpen, expanded }) {
   const stage = useRef(null);
   const pointer = useRef(null);
   const dragged = useRef(false);
@@ -26,7 +26,10 @@ export default function ProductCarousel({ brand, products, onOpen, dialogOpen })
   const count = products.length;
   const active = wrap(Math.round(position), count);
   const product = products[active];
-  const geo = useMemo(() => makeGeo(width, slotCount, Math.min(198, width / 4.3), .68), [width]);
+  const geo = useMemo(() => {
+    const size = expanded ? Math.min(260, width / 3.85) : Math.min(198, width / 4.3);
+    return makeGeo(width, slotCount, size, .68);
+  }, [width, expanded]);
   const belt = useMemo(() => edgePath(geo, geo.band * .46) + edgePath(geo, -geo.band * .46), [geo]);
   const spacing = slotCount / Math.min(slotCount, count);
   const running = count > 1 && playing && visible && !hovered && !dialogOpen;
@@ -77,7 +80,7 @@ export default function ProductCarousel({ brand, products, onOpen, dialogOpen })
     if (dragged.current && !reduced) setDestination(Math.round(position));
   }
 
-  return <section className="product-conveyor" aria-roledescription="carousel" aria-label={`${brandNames[brand]} products`}
+  return <section className={expanded ? 'product-conveyor conveyor-expanded' : 'product-conveyor'} aria-roledescription="carousel" aria-label={`${brandNames[brand]} products`}
     onKeyDown={(event) => {
       if (count > 1 && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
         event.preventDefault();

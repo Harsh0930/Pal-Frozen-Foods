@@ -8,7 +8,7 @@ import { imageUrl } from '../../utils/imageUrl.js';
 const iqfSteps = [
   { number: '01', title: 'Picked at their best', description: 'It starts with ingredients at their natural peak.' },
   { number: '02', title: 'Frozen in a flash', description: 'Individual pieces freeze quickly at -40°C.' },
-  { number: '03', title: 'Goodness stays put', description: 'Just the food you love, ready for whenever.' },
+  { number: '03', title: 'Easy to portion', description: 'Just the food you love, ready for whenever.' },
 ];
 
 const certifications = ['FSSAI', 'ISO 22000', 'HACCP', 'GMP'];

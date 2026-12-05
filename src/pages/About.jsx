@@ -15,7 +15,7 @@ export default function About() {
     storyAction="Find your favourites"
     metricsEyebrow="GOOD THINGS, ADDING UP"
     metrics={[
-      { value: '20+', label: 'years of food know-how' },
+      { value: '13+', label: 'years of food know-how' },
       { value: '45+', label: 'cities reached' },
       { value: '100%', label: 'care in every step' },
       { value: '2', label: 'brands, one promise' },

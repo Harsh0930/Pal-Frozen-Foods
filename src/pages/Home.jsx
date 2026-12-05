@@ -9,6 +9,7 @@ import ArrowOutwardRounded from '@mui/icons-material/ArrowOutwardRounded';
 import LocalShippingOutlined from '@mui/icons-material/LocalShippingOutlined';
 import VerifiedOutlined from '@mui/icons-material/VerifiedOutlined';
 import { Link } from 'react-router-dom';
+import BrandLogo from '../components/common/BrandLogo.jsx';
 import { faqs } from '../data/faqs.js';
 import { imageUrl } from '../utils/imageUrl.js';
 import ScrollStoryEmbed from '../components/home/ScrollStoryEmbed.jsx';
@@ -133,7 +134,7 @@ export default function Home() {
             onClick={() => setBrand(brand.key)}
             type="button"
           >
-            <img src={`/images/${brand.key}-switch.webp`} alt="" width="44" height="44" />
+            <BrandLogo brand={brand.key} alt="" />
             <span className="hero-range-label"><strong>{brand.name}</strong><small>{brand.category}</small></span>
           </button>)}
         </div>

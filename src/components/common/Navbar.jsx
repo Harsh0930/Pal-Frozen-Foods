@@ -10,7 +10,7 @@ import { useBrand } from '../../context/BrandThemeContext.jsx';
 import { isBrand } from '../../data/brands.js';
 const navItems = [
   { label: 'Home', href: '/' },
-  { label: 'About Us', href: '/about', items: [{ label: 'The Pal Group', href: 'https://thepalgroup.in/' }] },
+  { label: 'About Us', href: '/about', items: [{ label: 'SM Pal Group', href: 'https://smpalgroup.com' }] },
   { label: 'Pal Farms', href: '/pal-farms' },
   { label: 'Products', href: '/products' },
   { label: 'Gallery', href: '/gallery' },

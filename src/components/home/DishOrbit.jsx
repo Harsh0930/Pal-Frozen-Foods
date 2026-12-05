@@ -1,11 +1,12 @@
-import React, { useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import ArrowBackRounded from '@mui/icons-material/ArrowBackRounded';
 import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
 import ArrowOutwardRounded from '@mui/icons-material/ArrowOutwardRounded';
+import PauseRounded from '@mui/icons-material/PauseRounded';
+import PlayArrowRounded from '@mui/icons-material/PlayArrowRounded';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { brandNames } from '../../data/brands.js';
-import { arcPath, ARC_REST } from './orbitArc';
 import './DishOrbit.css';
 
 const dishes = [
@@ -25,13 +26,35 @@ const swing = {
 export default function DishOrbit() {
   const [[index, direction], setSlide] = useState([0, 1]);
   const touch = useRef(null);
+  const stage = useRef(null);
   const reduced = useReducedMotion();
+  const [playing, setPlaying] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [linkFocused, setLinkFocused] = useState(false);
   const dish = dishes[index];
   const brand = brandNames[dish.brand];
-  function move(step) {
+  const move = useCallback((step) => {
     setSlide(([current]) => [(current + step + dishes.length) % dishes.length, Math.sign(step)]);
-  }
-  const arc = arcPath(...ARC_REST[index], 260, -120, 350, 68);
+  }, []);
+  useEffect(() => { setPlaying(!reduced); }, [reduced]);
+  useEffect(() => {
+    let inView = !('IntersectionObserver' in window);
+    const update = () => setVisible(inView && !document.hidden);
+    const observer = inView ? null : new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      update();
+    });
+    observer?.observe(stage.current);
+    document.addEventListener('visibilitychange', update);
+    update();
+    return () => { observer?.disconnect(); document.removeEventListener('visibilitychange', update); };
+  }, []);
+  const rotating = playing && visible && !linkFocused;
+  useEffect(() => {
+    if (!rotating) return;
+    const timer = window.setTimeout(() => move(1), 3000);
+    return () => window.clearTimeout(timer);
+  }, [index, rotating, move]);
   return <section className={`dish-orbit section-pad dish-orbit-${dish.brand}`} aria-labelledby="our-range"
     onKeyDown={(event) => {
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -41,15 +64,15 @@ export default function DishOrbit() {
     }}>
     <div className="orbit-copy">
       <h2 id="our-range">Meet Pal Fresh<br />and <em>Frozzo.</em></h2>
-      <div aria-live="polite" aria-atomic="true">
+      <div aria-live={rotating ? 'off' : 'polite'} aria-atomic="true">
         <span className="eyebrow">{brand} · {dish.brand === 'frozzo' ? 'Frozen snacks' : 'Frozen vegetables'}</span>
         <h3>{dish.name}</h3>
         <p>{dish.copy}</p>
       </div>
-      <Link className="orbit-link" to={`/products/${dish.brand}`}>Explore {brand} <span aria-hidden="true" className="inline-icon"><ArrowOutwardRounded fontSize="inherit" /></span></Link>
+      <Link className="orbit-link" to={`/products/${dish.brand}`} onFocus={() => setLinkFocused(true)} onBlur={() => setLinkFocused(false)}>Explore {brand} <span aria-hidden="true" className="inline-icon"><ArrowOutwardRounded fontSize="inherit" /></span></Link>
     </div>
     <div className="orbit-display">
-      <div className="orbit-stage" onTouchStart={(event) => { touch.current = event.touches[0]; }}
+      <div className="orbit-stage" ref={stage} onTouchStart={(event) => { touch.current = event.touches[0]; }}
         onTouchCancel={() => { touch.current = null; }}
         onTouchEnd={(event) => {
           if (!touch.current) return;
@@ -58,15 +81,15 @@ export default function DishOrbit() {
           if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(end.clientY - touch.current.clientY)) move(dx < 0 ? 1 : -1);
           touch.current = null;
         }}>
-        <svg className="orbit-arc" viewBox="0 0 520 340" aria-hidden="true">
-          <motion.path initial={false} animate={{ d: arc }} transition={{ duration: reduced ? 0 : 0.55 }} />
-        </svg>
         <AnimatePresence initial={false} custom={direction}>
           <motion.img key={dish.image} className="orbit-dish" loading="lazy" src={imagePath(dish)} alt={`Serving suggestion for ${dish.name}`}
             custom={direction} variants={swing} initial="enter" animate="rest" exit="leave" draggable={false}
             transition={{ duration: reduced ? 0 : 0.55, ease: [0.22, 0.72, 0.28, 1] }} />
         </AnimatePresence>
       </div>
+      <button type="button" className="orbit-playback" aria-label={playing ? 'Pause dish slideshow' : 'Play dish slideshow'} onClick={() => setPlaying((value) => !value)}>
+        {playing ? <PauseRounded fontSize="inherit" /> : <PlayArrowRounded fontSize="inherit" />}
+      </button>
       <div className="orbit-picker" role="group" aria-label="Choose a featured dish">
         <button type="button" className="orbit-arrow" onClick={() => move(-1)} aria-label="Previous dish"><ArrowBackRounded fontSize="inherit" /></button>
         {dishes.map((item, i) => <button type="button" className="orbit-thumb" key={item.image}

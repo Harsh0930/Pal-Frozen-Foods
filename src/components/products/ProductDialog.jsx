@@ -13,8 +13,7 @@ export default function ProductDialog({ product, onClose }) {
       <div className="dialog-copy">
         <span className="eyebrow">{brandInfo.title}</span>
         <h2 id="product-dialog-title">{product.name}</h2>
-        <span className="dialog-range-label">About {brandNames[product.brand]}</span>
-        <p>{brandInfo.description}</p>
+        <p>{product.description}</p>
         <p>For current pack sizes, ingredients, nutrition, cooking directions and shelf life, check the product label or contact our team.</p>
         <div className="dialog-actions">
           <Link className="official-product-link" to={`/products/${product.brand}`} onClick={onClose}>See all {brandNames[product.brand]} products ↗</Link>

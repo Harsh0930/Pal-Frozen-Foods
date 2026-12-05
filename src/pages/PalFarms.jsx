@@ -15,7 +15,7 @@ export default function PalFarms() {
     storyAction="Explore our harvest"
     metricsEyebrow="OUR FARM, IN NUMBERS"
     metrics={[
-      { value: '30+', label: 'years of farming heritage' },
+      { value: '13+', label: 'years of farming heritage' },
       { value: '200+', label: 'acres of owned farmland' },
       { value: '100%', label: 'traceable from field to freezer' },
       { value: '2', label: 'flagship brands grown here' },
