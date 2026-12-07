@@ -1,3 +1,4 @@
+import { contactEmail } from '../../utils/emailDraft.js';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import ArrowOutwardRounded from '@mui/icons-material/ArrowOutwardRounded';
@@ -17,7 +18,7 @@ const brandSocials = [
       ['Instagram', 'https://www.instagram.com/palfrozen/', Instagram],
       ['Facebook', 'https://www.facebook.com/palfreshfoods', Facebook],
       ['LinkedIn', 'https://www.linkedin.com/company/pal-frozen-foods/', LinkedIn],
-      ['WhatsApp', 'https://wa.me/919045599277', WhatsApp],
+      ['WhatsApp', 'https://wa.me/919520890048', WhatsApp],
     ],
   },
   {
@@ -27,7 +28,7 @@ const brandSocials = [
       ['Instagram', 'https://www.instagram.com/frozzo_snacksandveggies/', Instagram],
       ['Facebook', 'https://www.facebook.com/FrozzoSnacks', Facebook],
       ['LinkedIn', 'https://www.linkedin.com/company/frozzo123', LinkedIn],
-      ['WhatsApp', 'https://wa.me/919045599277', WhatsApp],
+      ['WhatsApp', 'https://wa.me/919520890048', WhatsApp],
     ],
   },
 ];
@@ -54,7 +55,7 @@ export default function Footer() {
         </div>
       </div>
       <div><h3>Explore</h3><Link to="/about">About us</Link><Link to="/gallery">Gallery</Link><Link to="/privacy-policy">Privacy policy</Link></div>
-      <div><h3>Let’s grow together</h3><Link to="/contact?tab=faq">FAQs</Link><Link to="/contact?tab=distributor">Become a distributor</Link><Link to="/contact?tab=careers">Careers</Link><a href="mailto:marketing@smpalgroup.com">marketing@smpalgroup.com</a><a href="tel:+919045599277">+91 9045599277</a><address className="footer-address">Palam City, Devalchaur,<br />Rampur Road, Haldwani - <a href="https://www.wikidata.org/wiki/Q1499" target="_blank" rel="noreferrer">Uttarakhand</a> 263139</address></div>
+      <div><h3>Let’s grow together</h3><Link to="/contact?tab=faq">FAQs</Link><Link to="/contact?tab=distributor">Become a distributor</Link><Link to="/contact?tab=careers">Careers</Link><a href={`mailto:${contactEmail}`}>{contactEmail}</a><a href="tel:+919520890048">+91 9520890048</a><address className="footer-address">Palam City, Devalchaur,<br />Rampur Road, Haldwani - <a href="https://www.wikidata.org/wiki/Q1499" target="_blank" rel="noreferrer">Uttarakhand</a> 263139</address></div>
     </div>
     <div className="footer-bottom"><span>© {new Date().getFullYear()} Pal Frozen Foods. Made for good days.</span><button className="footer-back-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}><span>Back to top</span><i><KeyboardArrowUpRounded aria-hidden="true" /></i></button><span>Rooted in goodness. Ready when you are.</span></div>
   </footer>;

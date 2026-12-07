@@ -37,7 +37,6 @@ html[data-brand=frozzo] .home-page .home-fact strong {color:#225f70}
 .catalog .product-carousel-track {padding-top:8px}
 .catalog .catalog-result {align-items:center;color:var(--product-accent)}
 /* Assistant */
-.contact-bot .contact-bot-toggle {display:inline-flex;gap:9px;width:auto;align-items:center;justify-content:center;padding:0 19px;border-radius:30px;font-weight:700}
 .contact-bot-header {background:linear-gradient(115deg,var(--forest),var(--forest-deep))}
 .contact-bot-topics button {display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px}
 .contact-bot-topics button svg {width:20px}
@@ -46,6 +45,6 @@ html[data-brand=frozzo] .home-page .home-fact strong {color:#225f70}
 @media(max-width:600px){
   .catalog-product-grid {gap:14px}
   .catalog .search-field {flex-basis:100%}
-  .contact-bot .contact-bot-toggle {width:54px;padding:0}
-  .contact-bot-toggle span {display:none}
+  .contact-toggle-label {display:none}
+  .contact-bot-toggle {padding:0}
 }

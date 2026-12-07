@@ -40,7 +40,7 @@ Run `npm test` for email-draft encoding, route metadata, catalogue asset integri
 
 ## Enquiries and applications
 
-General and distributor enquiry forms prepare email drafts addressed to marketing@smpalgroup.com. Visitors send those emails themselves. A copyable draft is available when no email handler is configured.
+General and distributor enquiry forms prepare email drafts addressed to brand@smpalgroup.com. Visitors send those emails themselves. A copyable draft is available when no email handler is configured.
 
 Careers applications submit directly to `POST /api/applications`. The form supports choosing or dropping one PDF, DOC or DOCX file (up to 5 MB), replacing/removing the selection, and retrying after an error without losing input. The server validates the fields, role, size and document signature/format markers before saving. A reference is shown only after both the document and application details have been written successfully. The endpoint does not send email notifications.
 

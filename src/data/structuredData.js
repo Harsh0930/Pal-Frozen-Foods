@@ -1,3 +1,4 @@
+import { contactEmail } from '../utils/emailDraft.js';
 import { getPageMetadata } from './pageMetadata.js';
 import { brandNames, isBrand } from './brands.js';
 import { products } from './products.js';
@@ -16,7 +17,7 @@ export function structuredData(pathname, origin) {
   };
   const graph = [
     { ...org, '@type': 'Organization', name: 'Pal Frozen Foods', url: url('/'),
-      logo: url('/pal-frozen-mark.png'), email: 'marketing@smpalgroup.com', telephone: '+91 9045599277',
+      logo: url('/pal-frozen-mark.png'), email: contactEmail, telephone: '+91 9520890048',
       address: { '@type': 'PostalAddress', streetAddress: 'Palam City, Devalchaur, Rampur Road',
         addressLocality: 'Haldwani', addressRegion: 'Uttarakhand', postalCode: '263139', addressCountry: 'IN' },
       brand: Object.values(brandNames).map((name) => ({ '@type': 'Brand', name })) },

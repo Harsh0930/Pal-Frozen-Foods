@@ -1,3 +1,4 @@
+import { contactEmail } from '../utils/emailDraft.js';
 import React, { useRef, useState } from 'react';
 import ArrowDownwardRounded from '@mui/icons-material/ArrowDownwardRounded';
 import ArrowOutwardRounded from '@mui/icons-material/ArrowOutwardRounded';
@@ -49,8 +50,8 @@ export default function ContactPage() {
     <div className="contact-content" id="contact-content" role="tabpanel" tabIndex={0} aria-labelledby={`contact-tab-${contactTabs[activeTab].id}`}>
       {activeTab === 0 && <div className="contact-general">
         <div className="contact-intro"><span className="eyebrow">SAY HELLO</span><h2>We’d love to<br /><em>hear from you.</em></h2><p>Fill in a few details to prepare an email to our team.</p>
-          <div className="contact-detail"><span><EmailOutlined aria-hidden="true" /></span><div><small>EMAIL US</small><a href="mailto:marketing@smpalgroup.com">marketing@smpalgroup.com</a></div></div>
-          <div className="contact-detail"><span><CallOutlined aria-hidden="true" /></span><div><small>CALL US</small><a href="tel:+919045599277">+91 9045599277</a></div></div>
+          <div className="contact-detail"><span><EmailOutlined aria-hidden="true" /></span><div><small>EMAIL US</small><a href={`mailto:${contactEmail}`}>{contactEmail}</a></div></div>
+          <div className="contact-detail"><span><CallOutlined aria-hidden="true" /></span><div><small>CALL US</small><a href="tel:+919520890048">+91 9520890048</a></div></div>
           <div className="contact-detail"><span><LocationOnOutlined aria-hidden="true" /></span><div><small>OUR HOME BASE</small><address>Palam City, Devalchaur, Rampur Road,<br />Haldwani - <a href="https://www.wikidata.org/wiki/Q1499" target="_blank" rel="noreferrer">Uttarakhand</a> 263139</address></div></div>
           <div className="contact-detail"><span><AccessTimeOutlined aria-hidden="true" /></span><div><small>WHEN WE’RE AROUND</small><p>Monday–Saturday, 9:30 am–6:00 pm IST</p></div></div>
         </div>
@@ -63,7 +64,7 @@ export default function ContactPage() {
         </EmailForm>
       </div>}
       {activeTab === 1 && <section className="faq-section">
-        <div className="tab-intro"><span className="eyebrow">THE LITTLE THINGS, ANSWERED</span><h2>Good questions.<br /><em>Good answers.</em></h2><p>Can’t find what you’re looking for? <a href="mailto:marketing@smpalgroup.com">Just ask us ↗</a></p></div>
+        <div className="tab-intro"><span className="eyebrow">THE LITTLE THINGS, ANSWERED</span><h2>Good questions.<br /><em>Good answers.</em></h2><p>Can’t find what you’re looking for? <a href={`mailto:${contactEmail}`}>Just ask us ↗</a></p></div>
         <div className="faq-controls"><label className="search-field"><SearchRounded aria-hidden="true" /><input aria-label="Search FAQs" placeholder="What are you wondering?" value={faqSearch} onChange={(event) => setFaqSearch(event.target.value)} /></label><div className="faq-categories">{['All topics', ...new Set(faqs.map((faq) => faq.category))].map((item) => <button key={item} aria-pressed={faqCategory === item} className={faqCategory === item ? 'filter-active' : ''} onClick={() => setFaqCategory(item)}>{item}</button>)}</div></div>
         <div className="faq-list">{filteredFaqs.map((faq) => <Accordion key={faq.question} disableGutters elevation={0}><AccordionSummary expandIcon={<span className="accordion-icon"><AddRounded fontSize="inherit" /></span>}><span className="faq-category">{faq.category}</span><strong>{faq.question}</strong></AccordionSummary><AccordionDetails>{faq.answer}</AccordionDetails></Accordion>)}
           {filteredFaqs.length === 0 && <p className="no-faqs">No questions match that search. Try another term.</p>}</div>

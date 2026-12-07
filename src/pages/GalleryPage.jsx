@@ -7,6 +7,11 @@ import CloseRounded from '@mui/icons-material/CloseRounded';
 import { Dialog, IconButton } from '@mui/material';
 import { gallery } from '../data/gallery.js';
 import { imageUrl } from '../utils/imageUrl.js';
+
+function galleryImage(item, width) {
+  return item.image.startsWith('/') ? item.image : imageUrl(item.image, width);
+}
+
 export default function GalleryPage() {
   const [filter, setFilter] = useState('All');
   const [active, setActive] = useState(null);
@@ -39,9 +44,9 @@ export default function GalleryPage() {
         <a className="gallery-hero-link" href="#gallery-collection">Explore the collection <span className="inline-icon"><ArrowDownwardRounded fontSize="inherit" /></span></a>
       </div>
       <button className="gallery-hero-visual" type="button" aria-label={`Open photo: ${gallery[0].title}`} onClick={() => { setFilter('All'); setActive({ ...gallery[0], index: 0 }); }}>
-        <picture><source type="image/avif" media="(max-width: 700px)" srcSet="/images/farm-landscape-mobile.avif" /><source type="image/avif" srcSet="/images/farm-landscape.avif" /><img src="/images/farm-landscape.webp" srcSet="/images/farm-landscape-mobile.webp 740w, /images/farm-landscape.webp 1600w" sizes="(max-width: 700px) 90vw, 48vw" fetchpriority="high" alt={gallery[0].title} /></picture>
+        <picture><img src={galleryImage(gallery[0], 1000)} width="918" height="516" fetchpriority="high" alt={gallery[0].alt} /></picture>
         <span className="gallery-hero-tag"><i /> Grown with care</span>
-        <div className="gallery-hero-caption"><small>FIELD NOTES · 01</small><b>Goodness starts in the fields</b></div>
+        <div className="gallery-hero-caption"><small>FIELD NOTES · 01</small><b>{gallery[0].title}</b></div>
       </button>
     </section>
     <section className="gallery-collection" id="gallery-collection">
@@ -54,7 +59,7 @@ export default function GalleryPage() {
         <div className="gallery-filters" role="group" aria-label="Filter gallery">{categories.map((item) => <button key={item} className={filter === item ? 'filter-active' : ''} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}</div>
       </div>
       <div className="gallery-grid">{items.map((item, index) => <button className={`gallery-tile gallery-tile-${index % 5} reveal`} key={item.index} onClick={() => setActive(item)} aria-label={`View photo: ${item.title}`}>
-        <img src={imageUrl(item.image, 1000)} alt={item.title} loading="lazy" /><span className="gallery-overlay"><small>{item.category}</small><b>{item.title}</b><i><ArrowOutwardRounded fontSize="inherit" /></i></span>
+        <img src={galleryImage(item, 1000)} alt={item.alt || item.title} loading="lazy" /><span className="gallery-overlay"><small>{item.category}</small><b>{item.title}</b><i><ArrowOutwardRounded fontSize="inherit" /></i></span>
       </button>)}</div>
     </section>
     <Dialog aria-labelledby="gallery-dialog-title" open={Boolean(active)} onClose={() => setActive(null)} maxWidth="lg" fullWidth PaperProps={{ className: 'gallery-dialog' }}>
@@ -62,7 +67,7 @@ export default function GalleryPage() {
         <IconButton className="lightbox-close" aria-label="Close gallery image" onClick={() => setActive(null)}><CloseRounded fontSize="inherit" /></IconButton>
         <div className="lightbox-image-stage">
           <button className="lightbox-nav lightbox-prev" aria-label="Previous image" onClick={() => move(-1)}><ArrowBackRounded fontSize="inherit" /></button>
-          <img src={imageUrl(active.image, 1800)} alt={active.title} />
+          <img src={galleryImage(active, 1800)} alt={active.alt || active.title} />
           <button className="lightbox-nav lightbox-next" aria-label="Next image" onClick={() => move(1)}><ArrowForwardRounded fontSize="inherit" /></button>
         </div>
         <div className="lightbox-caption">

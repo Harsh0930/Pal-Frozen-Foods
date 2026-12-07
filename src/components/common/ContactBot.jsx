@@ -1,3 +1,4 @@
+import { contactEmail } from '../../utils/emailDraft.js';
 import React, { useEffect, useRef, useState } from 'react';
 import AddRounded from '@mui/icons-material/AddRounded';
 import { Link, useLocation } from 'react-router-dom';
@@ -20,7 +21,7 @@ function Reply({ topic }) {
   if (topic === 'bulk') {
     return <>We’d be happy to discuss your requirements. <Link to="/contact?tab=distributor">Tell us about your business</Link> and our team can help.</>;
   }
-  return <>You can email us at <a href="mailto:marketing@smpalgroup.com">marketing@smpalgroup.com</a> or call <a href="tel:+919045599277">+91 9045599277</a>.</>;
+  return <>You can email us at <a href={`mailto:${contactEmail}`}>{contactEmail}</a> or call <a href="tel:+919520890048">+91 9520890048</a>.</>;
 }
 
 export default function ContactBot() {
@@ -73,13 +74,16 @@ export default function ContactBot() {
       className="contact-bot-toggle"
       ref={toggleRef}
       type="button"
-      aria-label={open ? 'Close contact assistant' : 'Open contact assistant'}
+      aria-label={open ? 'Close contact assistant' : 'Let’s talk, open contact assistant'}
       aria-expanded={open}
       aria-controls="contact-bot-panel"
       onClick={() => setOpen((isOpen) => !isOpen)}
     >
-      {open ? <CloseRounded aria-hidden="true" /> : <ForumRounded aria-hidden="true" />}
-      <span>{open ? 'Close' : 'Let’s talk'}</span>
+      <span className="contact-toggle-mark" aria-hidden="true">
+        <span className="contact-toggle-dots" />
+        <CloseRounded />
+      </span>
+      <span className="contact-toggle-label">{open ? 'Close' : 'Let’s talk'}</span>
     </button>
   </div>;
 }

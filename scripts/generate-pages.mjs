@@ -55,7 +55,7 @@ async function render(path) {
   ];
   const schema = structuredData(path, siteUrl);
   const hero = path === '/' ? 'pal-fresh-home-hero' :
-    ['/about', '/pal-farms', '/gallery'].includes(path) ? 'farm-landscape' : null;
+    ['/about', '/pal-farms'].includes(path) ? 'farm-landscape' : null;
   const breakpoint = path === '/' ? 600 : 700;
   const preload = hero ? `<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width: ${breakpoint}px)" href="/images/${hero}-mobile.avif">
     <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: ${breakpoint + 1}px)" href="/images/${hero}.avif">` : '';

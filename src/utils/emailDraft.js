@@ -1,4 +1,4 @@
-export const contactEmail = 'marketing@smpalgroup.com';
+export const contactEmail = 'brand@smpalgroup.com';
 
 const labels = {
   name: 'Name', email: 'Email', phone: 'Phone', subject: 'Subject', message: 'Message',

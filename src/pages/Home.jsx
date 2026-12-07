@@ -22,7 +22,7 @@ import { useBrand } from '../context/BrandThemeContext.jsx';
 const facts = [
   ['2013', 'Started', 'A venture of SM Pal Group'],
   ['Haldwani', 'Home base', 'Our own freezing plant in Uttarakhand'],
-  ['2 labels', 'Pal Fresh + Frozzo', 'Vegetables and ready-to-cook snacks'],
+  ['2 Brands', 'Pal Fresh + Frozzo', 'Vegetables and ready-to-cook snacks'],
   ['30+', 'Products', 'From shop packs to kitchen and bulk orders'],
   ['Across India', 'Depot network', 'Lucknow, Bengaluru, Dehradun, Kochi and other metro cities'],
   ['Global', 'Overseas supply', 'Handled through Pal Fresh Global Trading LLC'],
@@ -48,7 +48,7 @@ const heroBrands = [
   {
     key: 'pal-fresh',
     name: 'Pal Fresh',
-    category: 'Vegetables',
+    category: 'Frozen Vegetables',
     descriptor: 'FARM TO FREEZER',
     title: 'Everyday goodness.',
     slides: [
@@ -60,7 +60,7 @@ const heroBrands = [
   {
     key: 'frozzo',
     name: 'Frozzo',
-    category: 'Snacks',
+    category: 'Frozen Snacks',
     descriptor: 'READY TO COOK',
     title: 'Good times, made easy.',
     slides: [
@@ -161,7 +161,7 @@ export default function Home() {
     <section className="home-journey section-pad" aria-labelledby="home-journey-heading">
       <div className="home-journey-heading">
         <span className="eyebrow">FROM THE FIELD TO YOUR FREEZER</span>
-        <h2 id="home-journey-heading">How do vegetables get from the field to your freezer?</h2>
+        <h2 id="home-journey-heading">From our farms, to your freezer</h2>
         <p>It starts on the farm, not in the factory. We work with farming partners under contract, so we know what’s growing, when it will be ready and how it’s been looked after. That planning helps us freeze crops at their peak and keep supply steady through the year.</p>
       </div>
       <JourneyExplorer steps={journey} />
@@ -198,7 +198,7 @@ export default function Home() {
     <SupplyNetwork />
 
     <section className="home-group section-pad" aria-labelledby="home-group-heading">
-      <div className="home-group-image"><img src={imageUrl('photo-1500382017468-9049fed747ef', 1300)} alt="Green farmland in Uttarakhand" loading="lazy" /></div>
+      <div className="home-group-image"><img src="/images/factory.webp" width="1536" height="1024" alt="Exterior of the Pal Frozen Foods factory in Uttarakhand" loading="lazy" /></div>
       <div className="home-group-copy">
         <span className="eyebrow">ROOTED IN UTTARAKHAND</span><h2 id="home-group-heading">Part of <em>SM Pal Group.</em></h2>
         <p>Pal Frozen Foods grew out of SM Pal Group, a Haldwani-based business group working in Uttarakhand since 1982. Food is one chapter of that story. The group also works in stone, real estate, car dealerships, healthcare and education.</p>
