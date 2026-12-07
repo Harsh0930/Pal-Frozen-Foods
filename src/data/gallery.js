@@ -1,7 +1,7 @@
 const farmPhotos = [
   ['one', 'Broccoli harvest', 'Crates of broccoli on a trailer beside rows of crops'],
   ['two', 'Peas on the vine', 'Hands inspecting green pea pods on the vine'],
-  ['three', 'Checking the leafy greens', 'A grower crouching among rows of leafy greens'],
+  ['three', 'Checking the Spinach growth', 'A grower crouching among rows of leafy greens'],
   ['four', 'Fresh ears of corn', 'A farmer holding ears of corn beside a field'],
   ['five', 'Cauliflower in the field', 'A head of cauliflower growing close to the soil'],
   ['six', 'Packing the broccoli harvest', 'Blue and green crates filled with broccoli crowns'],
