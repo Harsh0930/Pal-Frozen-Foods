@@ -26,11 +26,39 @@ function Reply({ topic }) {
 
 export default function ContactBot() {
   const [open, setOpen] = useState(false);
+  const [visibleOn, setVisibleOn] = useState(null);
   const [messages, setMessages] = useState([]);
   const toggleRef = useRef(null);
   const closeRef = useRef(null);
   const conversationRef = useRef(null);
   const location = useLocation();
+  useEffect(() => {
+    let hero;
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (entry.target !== hero) return;
+      const pastHero = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+      setVisibleOn(pastHero ? location.pathname : null);
+      if (!pastHero) setOpen(false);
+    });
+    function observePage() {
+      const main = document.querySelector('main');
+      const nextHero = main?.querySelector(':scope > section:first-child');
+      if (hero && hero === nextHero) return;
+      visibility.disconnect();
+      hero = nextHero;
+      if (hero) {
+        setVisibleOn(null);
+        visibility.observe(hero);
+      } else {
+        setVisibleOn(main && main.getAttribute('role') !== 'status' ? location.pathname : null);
+      }
+    }
+    // Lazy routes replace the loading placeholder with the page's main element.
+    const pages = new MutationObserver(observePage);
+    pages.observe(document.getElementById('root'), { childList: true });
+    observePage();
+    return () => { pages.disconnect(); visibility.disconnect(); };
+  }, [location.pathname]);
   useEffect(() => { setOpen(false); }, [location.pathname, location.search]);
   useEffect(() => { if (open) closeRef.current?.focus(); }, [open]);
   useEffect(() => {
@@ -43,7 +71,7 @@ export default function ContactBot() {
     setMessages((current) => current.at(-1)?.topic === topic.id ? current : [...current.slice(-5), { label: topic.label, topic: topic.id }]);
   };
 
-  return <div className="contact-bot">
+  return <div className="contact-bot" hidden={visibleOn !== location.pathname}>
     <section
       id="contact-bot-panel"
       className="contact-bot-panel"
@@ -83,7 +111,6 @@ export default function ContactBot() {
         <span className="contact-toggle-dots" />
         <CloseRounded />
       </span>
-      <span className="contact-toggle-label">{open ? 'Close' : 'Let’s talk'}</span>
     </button>
   </div>;
 }

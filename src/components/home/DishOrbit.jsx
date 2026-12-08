@@ -9,7 +9,7 @@ import './DishOrbit.css';
 
 const dishes = [
   { image: 'corn', brand: 'pal-fresh', name: 'Sweet Corn', copy: 'Toss warm, golden kernels with lime and a pinch of chilli for a quick corn chaat.' },
-  { image: 'tikki', brand: 'frozzo', name: 'Crispy Aloo Tikki', copy: 'Serve these golden potato patties with mint chutney, or tuck one into a soft bun.' },
+  { image: 'crispy-aloo-tikki', brand: 'frozzo', name: 'Crispy Aloo Tikki', copy: 'Serve these golden potato patties with mint chutney, or tuck one into a soft bun.' },
   { image: 'peas', brand: 'pal-fresh', name: 'Green Peas', copy: 'Fold a handful into buttery rice or let the peas simmer in your favourite matar paneer.' },
   { image: 'momos', brand: 'frozzo', name: 'Veg Momos', copy: 'Bring a plate of steaming vegetable momos to the table with a bright chilli dip.' },
 ];

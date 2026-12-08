@@ -45,6 +45,4 @@ html[data-brand=frozzo] .home-page .home-fact strong {color:#225f70}
 @media(max-width:600px){
   .catalog-product-grid {gap:14px}
   .catalog .search-field {flex-basis:100%}
-  .contact-toggle-label {display:none}
-  .contact-bot-toggle {padding:0}
 }

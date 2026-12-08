@@ -161,7 +161,7 @@ export default function Home() {
     <section className="home-journey section-pad" aria-labelledby="home-journey-heading">
       <div className="home-journey-heading">
         <span className="eyebrow">FROM THE FIELD TO YOUR FREEZER</span>
-        <h2 id="home-journey-heading">From our farms, to your freezer</h2>
+        <h2 id="home-journey-heading">How do vegetables get from our farms to your freezer?</h2>
         <p>It starts on the farm, not in the factory. We work with farming partners under contract, so we know what’s growing, when it will be ready and how it’s been looked after. That planning helps us freeze crops at their peak and keep supply steady through the year.</p>
       </div>
       <JourneyExplorer steps={journey} />
