@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { positions } from '../src/data/careers.js';
 import { MAX_RESUME_BYTES, resumeFileError, resumeExtension } from '../src/utils/resumeValidation.js';
 import { hasResumeContent } from './resumeContent.js';
+import { submitWixApplication } from './wixApplications.js';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const MAX_BODY_BYTES = MAX_RESUME_BYTES + 64 * 1024;
@@ -32,7 +33,7 @@ function readBody(request) {
   });
 }
 
-export function createApplicationsHandler({ storageDirectory = process.env.APPLICATIONS_DIR || path.join(projectRoot, '.data', 'applications'), rateLimit = 10 } = {}) {
+export function createApplicationsHandler({ storageDirectory = process.env.APPLICATIONS_DIR || path.join(projectRoot, '.data', 'applications'), rateLimit = 10, submitApplication = submitWixApplication } = {}) {
   const storageRoot = path.resolve(storageDirectory);
   for (const directory of ['public', 'dist']) {
     const relative = path.relative(path.join(projectRoot, directory), storageRoot);
@@ -96,22 +97,31 @@ export function createApplicationsHandler({ storageDirectory = process.env.APPLI
       // The client filename is metadata only. Both disk paths use a server-generated UUID.
       const pendingDirectory = path.join(storageRoot, `.pending-${applicationId}`);
       const finalDirectory = path.join(storageRoot, applicationId);
+      const application = {
+        applicationId, submittedAt: new Date().toISOString(), name, email, role,
+        experience: experience === '' ? null : Number(experience),
+        resume: { originalName: path.basename(file.name).slice(0, 255), bytes: file.size, file: storedFilename },
+      };
       await mkdir(storageRoot, { recursive: true, mode: 0o700 });
       await mkdir(pendingDirectory, { mode: 0o700 });
       try {
         await writeFile(path.join(pendingDirectory, storedFilename), bytes, { flag: 'wx', mode: 0o600 });
-        await writeFile(path.join(pendingDirectory, 'application.json'), JSON.stringify({
-          applicationId, submittedAt: new Date().toISOString(), name, email, role,
-          experience: experience === '' ? null : Number(experience),
-          resume: { originalName: path.basename(file.name).slice(0, 255), bytes: file.size, file: storedFilename },
-        }, null, 2), { flag: 'wx', mode: 0o600 });
+        await writeFile(path.join(pendingDirectory, 'application.json'), JSON.stringify(application, null, 2), { flag: 'wx', mode: 0o600 });
         await rename(pendingDirectory, finalDirectory);
       } catch (error) {
         // Only remove this request's newly created, UUID-named staging directory.
         await rm(pendingDirectory, { recursive: true, force: true }).catch(() => {});
         throw error;
       }
-      send(201, { applicationId });
+      // The local receipt remains valid if Wix is unavailable. Keep the reference for reconciliation.
+      let wixSubmissionId;
+      try {
+        wixSubmissionId = await submitApplication(application, bytes);
+        await writeFile(path.join(finalDirectory, 'wix-receipt.json'), JSON.stringify({ wixSubmissionId }), { flag: 'wx', mode: 0o600 });
+      } catch {
+        console.error('Wix application delivery requires review:', applicationId);
+      }
+      send(201, { applicationId, wixConfirmed: Boolean(wixSubmissionId) });
     } catch (error) {
       if (!(error instanceof RequestError)) console.error('Application persistence failed:', error.code || error.name);
       if (!response.headersSent) send(error.status || 500, { error: error instanceof RequestError ? error.message : 'Your application could not be saved. Please try again later.' });

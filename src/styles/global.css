@@ -472,6 +472,7 @@ html[data-brand="frozzo"] .home-hero-stage-link:hover { color: var(--night); }
 .contact-detail address a { color: var(--forest); text-decoration: underline; text-underline-offset: 2px; }
 .form-card { padding: 28px 30px; border: 1px solid rgba(var(--forest-rgb),.11); background: #fff; box-shadow: 0 15px 45px rgba(29,55,33,.045); }
 .form-card-head { display: flex; justify-content: space-between; margin-bottom: 21px; }
+.enquiry-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
 .form-card-head > span:last-child { color: #a0aaa1; font: 600 11px var(--accent); }
 .form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; margin-bottom: 13px; }
 .form-card .MuiOutlinedInput-root { border-radius: 2px; font-size: 13px; }

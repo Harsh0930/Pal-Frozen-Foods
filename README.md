@@ -40,9 +40,11 @@ Run `npm test` for email-draft encoding, route metadata, catalogue asset integri
 
 ## Enquiries and applications
 
-General and distributor enquiry forms prepare email drafts addressed to brand@smpalgroup.com. Visitors send those emails themselves. A copyable draft is available when no email handler is configured.
+General enquiries go to **Contact Form 2** in Wix Forms & Submissions. Distributor enquiries go to **Request Form 1**, with business details labeled in the request description. The browser obtains its own Wix visitor token using the public Headless client ID. It displays a receipt only after Wix confirms the entry. On error it keeps the entered details available for retry.
 
-Careers applications submit directly to `POST /api/applications`. The form supports choosing or dropping one PDF, DOC or DOCX file (up to 5 MB), replacing/removing the selection, and retrying after an error without losing input. The server validates the fields, role, size and document signature/format markers before saving. A reference is shown only after both the document and application details have been written successfully. The endpoint does not send email notifications.
+Careers applications submit to `POST /api/applications`. The server validates one PDF, DOC or DOCX (up to 5 MB) and saves a private copy with an application reference. It checks the protected `resume` upload field on **Contact Form 3**, uploads the validated document, and submits its file ID alongside the applicant, job, experience and reference. The server needs outbound HTTPS access to www.wixapis.com and upload.wixmp.com. Wix dashboard automations control any notifications.
+
+Confirmed Wix deliveries have a `wix-receipt.json` beside the local application. If Wix is unavailable, the local application and résumé are still received. The server logs the reference for review. For a directory missing its Wix receipt, check Contact Form 3 for that reference before recording the application manually, to avoid duplicating a submission with a lost acknowledgement.
 
 Application files are stored outside the public site at `.data/applications/<reference>/resume.<extension>` and `application.json`. This directory is ignored by Git and is never served by the website. Authorized server operators can retrieve applications there; there is no public download or admin endpoint. Set `APPLICATIONS_DIR` in the server environment to use a private persistent storage volume. Keep backups and apply your organization's applicant-data retention policy. Document signature and format-marker checks do not fully parse documents or scan for malware.
 

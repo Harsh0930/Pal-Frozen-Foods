@@ -22,7 +22,7 @@ async function setup(t, options = {}) {
   const directory = await mkdtemp(path.join(tmpdir(), 'pal-applications-test-'));
   const storageDirectory = path.join(directory, 'applications');
   if (options.failStorage) await writeFile(storageDirectory, 'Not a directory');
-  const handler = createApplicationsHandler({ storageDirectory, rateLimit: options.rateLimit ?? 100 });
+  const handler = createApplicationsHandler({ storageDirectory, rateLimit: options.rateLimit ?? 100, submitApplication: options.submitApplication ?? (async () => 'test-wix-receipt') });
   const server = createServer((req, res) => handler(req, res, () => { res.writeHead(404); res.end(); }));
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -48,7 +48,19 @@ test('a submitted PDF and applicant details are persisted before success is retu
   assert.equal(metadata.role, 'Territory Sales Executive');
   assert.equal(metadata.experience, 2.5);
   assert.equal(metadata.resume.originalName, 'resume.pdf');
+  assert.deepEqual(JSON.parse(await readFile(path.join(directory, 'wix-receipt.json'), 'utf8')), { wixSubmissionId: 'test-wix-receipt' });
   assert.deepEqual(await readdir(storageDirectory), [applicationId]);
+});
+
+test('a Wix outage preserves a retrievable local application and reports its delivery status', async (t) => {
+  const { url, storageDirectory } = await setup(t, { submitApplication: async () => { throw new Error('Wix unavailable'); } });
+  const response = await fetch(url, { method: 'POST', body: application() });
+  const { applicationId, wixConfirmed } = await response.json();
+  assert.equal(response.status, 201);
+  assert.equal(wixConfirmed, false);
+  const directory = path.join(storageDirectory, applicationId);
+  assert.deepEqual(await readFile(path.join(directory, 'resume.pdf')), pdf);
+  await assert.rejects(readFile(path.join(directory, 'wix-receipt.json')), { code: 'ENOENT' });
 });
 
 test('missing, disguised, incomplete, oversized and multiple PDFs are rejected', async (t) => {
