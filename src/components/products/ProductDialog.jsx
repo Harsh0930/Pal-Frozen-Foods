@@ -16,8 +16,9 @@ export default function ProductDialog({ product, onClose }) {
         <p>{product.description}</p>
         <p>For current pack sizes, ingredients, nutrition, cooking directions and shelf life, check the product label or contact our team.</p>
         <div className="dialog-actions">
+          <Link className="official-product-link" to={product.path} onClick={onClose}>Open product page ↗</Link>
           <Link className="official-product-link" to={`/products/${product.brand}`} onClick={onClose}>See all {brandNames[product.brand]} products ↗</Link>
-          <Button component={Link} to="/contact?tab=distributor" variant="contained" className="button-primary" onClick={onClose}>Bulk / distributor inquiry ↗</Button>
+          <Button component={Link} to="/contact/distributor" variant="contained" className="button-primary" onClick={onClose}>Bulk / distributor inquiry ↗</Button>
         </div>
       </div>
     </DialogContent>}

@@ -455,10 +455,10 @@ html[data-brand="frozzo"] .home-hero-stage-link:hover { color: var(--night); }
 .contact-hero-action:hover, .privacy-hero-action:hover { transform: translateY(-2px); background: var(--lime-hover); }
 .contact-hero-action:hover span, .privacy-hero-action:hover span { transform: translateY(3px); }
 .contact-tabs { display: flex; gap: clamp(12px,4vw,55px); padding: 0 10%; border-bottom: 1px solid rgba(var(--forest-rgb),.16); background: #f8f9f5; }
-.contact-tabs button { position: relative; display: flex; align-items: center; gap: 10px; padding: 21px 2px 19px; border: 0; background: transparent; color: #89938b; font-size: 13px; font-weight: 600; cursor: pointer; }
-.contact-tabs button > span { color: #a3aca4; font: 10px var(--accent); }
-.contact-tabs button.tab-active { color: var(--forest); }
-.contact-tabs button.tab-active::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; content: ""; background: var(--green); }
+.contact-tabs a { position: relative; display: flex; align-items: center; gap: 10px; padding: 21px 2px 19px; border: 0; background: transparent; color: #89938b; font-size: 13px; font-weight: 600; cursor: pointer; }
+.contact-tabs a > span { color: #a3aca4; font: 10px var(--accent); }
+.contact-tabs a.tab-active { color: var(--forest); }
+.contact-tabs a.tab-active::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; content: ""; background: var(--green); }
 .contact-content { min-height: 520px; padding: 62px 10% 105px; }
 .contact-general, .distributor-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: 9%; align-items: start; }
 .contact-intro { padding-top: 22px; }
@@ -814,8 +814,8 @@ body:has(.gallery-dialog) .contact-bot, body:has(.gallery-dialog) .brand-greetin
   .contact-hero { min-height: 280px; padding: 44px 6%; }
   .contact-hero h1, .gallery-hero h1, .privacy-hero h1 { font-size: 56px; }
   .contact-tabs { gap: 0; justify-content: space-between; padding: 0 5%; }
-  .contact-tabs button { flex-direction: column-reverse; gap: 4px; padding: 13px 1px; font-size: 11px; }
-  .contact-tabs button > span { font-size: 10px; }
+  .contact-tabs a { flex-direction: column-reverse; gap: 4px; padding: 13px 1px; font-size: 11px; }
+  .contact-tabs a > span { font-size: 10px; }
   .contact-content { padding: 38px 6% 72px; }
   .contact-general, .distributor-section, .faq-section { grid-template-columns: minmax(0,1fr); gap: 28px; }
   .contact-intro { padding-top: 0; }

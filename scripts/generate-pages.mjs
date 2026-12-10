@@ -5,6 +5,7 @@ import Beasties from 'beasties';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { structuredData } from '../src/data/structuredData.js';
+import { crawlerFiles } from './crawler-files.mjs';
 import { defaultSiteUrl, getPageMetadata, pageMetadata } from '../src/data/pageMetadata.js';
 
 const env = loadEnv('production', process.cwd(), 'VITE_');
@@ -62,7 +63,7 @@ async function render(path) {
   if (schema) tags.push(`<script type="application/ld+json" id="page-schema">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`);
   const content = await renderPage(path);
   // Extract styles from the rendered route without reserializing React's hydration markers.
-  const brand = path === '/products/frozzo' ? 'frozzo' : 'pal-fresh';
+  const brand = path.split('/')[2] === 'frozzo' ? 'frozzo' : 'pal-fresh';
   const sample = content.replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, '')
     .replace(/<(header|section) class="([^"]*(?:site-header|hero)[^"]*)"/g, '<$1 data-beasties-container class="$2"');
   const optimized = await optimizer.process(`<html lang="en" data-brand="${brand}"><head>${stylesheet[0]}</head><body><div id="root">${sample}</div></body></html>`);
@@ -80,9 +81,9 @@ for (const path of Object.keys(pageMetadata)) {
   await writeFile(`${directory}/index.html`, await render(path));
 }
 await writeFile('dist/404.html', await render('/404'));
-const urls = Object.keys(pageMetadata).map((path) => `  <url><loc>${escape(new URL(path, siteUrl).href)}</loc></url>`);
-await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
-await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${new URL('/sitemap.xml', siteUrl).href}\n`);
+for (const [name, content] of Object.entries(crawlerFiles(siteUrl))) {
+  await writeFile(path.join('dist', name), content);
+}
 async function compressDirectory(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const file = path.join(directory, entry.name);
@@ -97,4 +98,4 @@ async function compressDirectory(directory) {
   }
 }
 await compressDirectory('dist');
-console.log(`Prerendered ${urls.length} public routes and 404.html, generated sitemap and crawler rules, and compressed production files.`);
+console.log(`Prerendered ${Object.keys(pageMetadata).length} public routes and 404.html, generated discovery files, and compressed production files.`);

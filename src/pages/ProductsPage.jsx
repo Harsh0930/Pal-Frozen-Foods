@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import ArrowDownwardRounded from '@mui/icons-material/ArrowDownwardRounded';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import AcUnitRounded from '@mui/icons-material/AcUnitRounded';
@@ -13,6 +13,7 @@ import { useBrand } from '../context/BrandThemeContext.jsx';
 import BrandLogo from '../components/common/BrandLogo.jsx';
 import BrandToggle from '../components/products/BrandToggle.jsx';
 import ProductCarousel from '../components/products/ProductCarousel.jsx';
+import MomoStory from '../components/products/MomoStory.jsx';
 import ProductDialog from '../components/products/ProductDialog.jsx';
 import ProductTile from '../components/products/ProductTile.jsx';
 import { products, productBrandInfo } from '../data/products.js';
@@ -26,7 +27,15 @@ export default function ProductsPage({ range }) {
   const [nameFilter, setNameFilter] = useState('all');
   const [selected, setSelected] = useState(null);
   const [view, setView] = useState('carousel');
+  const brandHeading = useRef(null);
+  const switchedBrand = useRef(false);
   const requestedBrand = searchParams.get('brand');
+  useEffect(() => {
+    if (!switchedBrand.current) return;
+    switchedBrand.current = false;
+    brandHeading.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [range]);
   useEffect(() => {
     if (range || isBrand(requestedBrand)) {
       setBrand(range || requestedBrand);
@@ -42,6 +51,7 @@ export default function ProductsPage({ range }) {
     .filter((item) => item.name.toLowerCase().includes(normalizedQuery))
     .filter((item) => activeFilter.category === null || item.category === activeFilter.category);
   const switchBrand = (value) => {
+    switchedBrand.current = value !== brand;
     setBrand(value);
     setQuery('');
     setNameFilter('all');
@@ -49,15 +59,17 @@ export default function ProductsPage({ range }) {
   };
   return <main className={`products-page products-${brand}`}>
     <section className="products-hero">
-      <div className="products-hero-copy"><span className="eyebrow">A GOOD PLACE TO START</span><h1>{range ? <>{range === 'frozzo' ? 'Frozzo' : 'Pal Fresh'}<br /><em>{range === 'frozzo' ? 'Frozen snacks' : 'Frozen vegetables'}</em></> : <>Meet your<br /><em>new favourites.</em></>}</h1><p>Good things for the everyday, the together, and everything in between.</p><a className="products-hero-action" href="#catalog">Browse the range <span aria-hidden="true" className="inline-icon"><ArrowDownwardRounded fontSize="inherit" /></span></a></div>
+      <div className="products-hero-copy"><span className="eyebrow">A GOOD PLACE TO START</span><h1 ref={brandHeading} tabIndex={-1}>{range ? <>{range === 'frozzo' ? 'Frozzo' : 'Pal Fresh'}<br /><em>{range === 'frozzo' ? 'Frozen snacks' : 'Frozen vegetables'}</em></> : <>Meet your<br /><em>new favourites.</em></>}</h1><p>Good things for the everyday, the together, and everything in between.</p><a className="products-hero-action" href="#catalog">Browse the range <span aria-hidden="true" className="inline-icon"><ArrowDownwardRounded fontSize="inherit" /></span></a></div>
       <div className="products-hero-deco"><BrandLogo brand={brand} className="products-hero-logo" /><small>{brand === 'pal-fresh' ? 'NATURE, READY WHEN YOU ARE' : 'GOOD TIMES, STRAIGHT FROM THE FREEZER'}</small></div>
     </section>
+    {range === 'frozzo' && <MomoStory />}
     <div className="catalog" id="catalog">
       <div className="catalog-switch"><BrandToggle brand={brand} onChange={switchBrand} /><span>Two little worlds, one very good freezer.</span></div>
       <section className="catalog-intro">
         <span className="eyebrow">{productBrandInfo[brand].title}</span>
         <p>{productBrandInfo[brand].description}</p>
       </section>
+      <noscript><ul>{listing.map((item) => <li key={item.id}><Link to={item.path}>{item.name}</Link> — {item.description}</li>)}</ul></noscript>
       <div className="catalog-toolbar">
         <div className="search-field"><SearchRounded aria-hidden="true" /><input aria-label="Search products" placeholder="Find your next favourite..." value={query} onChange={(event) => setQuery(event.target.value)} />{query && <button type="button" className="search-clear" aria-label="Clear product search" onClick={() => setQuery('')}><CloseRounded /></button>}</div>
         <div className="catalog-view-switch" role="group" aria-label="Catalogue layout">

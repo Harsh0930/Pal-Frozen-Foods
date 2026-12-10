@@ -46,3 +46,23 @@ html[data-brand=frozzo] .home-page .home-fact strong {color:#225f70}
   .catalog-product-grid {gap:14px}
   .catalog .search-field {flex-basis:100%}
 }
+.submission-toast {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  max-width: min(32rem, calc(100vw - 2rem));
+  margin-inline: auto;
+  padding: .7rem .8rem .7rem 1rem;
+  border: 1px solid #54775e;
+  border-radius: 1rem;
+  background: #153c2b;
+  box-shadow: 0 8px 24px rgb(17 48 33 / 24%);
+  color: white;
+  font-weight: 600;
+}
+.submission-toast > svg { color: #d6f1a4; }
+.product-page { background: #f6f7f2; padding: clamp(7rem, 12vw, 11rem) 6% clamp(3rem, 8vw, 7rem); }
+.product-page-detail { max-width: 72rem; margin: auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); }
+.product-page-detail .dialog-photo img { max-height: 32rem; }
+.product-page-detail h1 { font-size: clamp(2.25rem, 5vw, 4.5rem); line-height: 1.04; margin: .75rem 0; }
+@media (max-width: 700px) { .product-page-detail { grid-template-columns: 1fr; } }

@@ -6,6 +6,7 @@ import PauseRounded from '@mui/icons-material/PauseRounded';
 import PlayArrowRounded from '@mui/icons-material/PlayArrowRounded';
 import { useReducedMotion } from 'framer-motion';
 import { brandNames } from '../../data/brands.js';
+import ProductQuickLink from './ProductQuickLink.jsx';
 import { edgePath, makeGeo, pose, slatPath } from './conveyorGeometry';
 import './ProductConveyor.css';
 
@@ -127,10 +128,10 @@ export default function ProductCarousel({ brand, products, onOpen, dialogOpen, e
       })}
     </div>
     <div className="conveyor-footer">
-      <button type="button" className="conveyor-detail" onFocus={() => setPlaying(false)} onClick={() => onOpen(product)}>
+      <ProductQuickLink className="conveyor-detail" onFocus={() => setPlaying(false)} product={product} onOpen={onOpen}>
         <small>{brandNames[brand]} · {active + 1} / {count}</small>
         <strong>{product.name} <span aria-hidden="true" className="inline-icon"><ArrowOutwardRounded fontSize="inherit" /></span></strong>
-      </button>
+      </ProductQuickLink>
       {count > 1 && <div className="conveyor-controls" role="group" aria-label="Browse products">
         <button type="button" aria-label="Previous product" onClick={() => move(-1)}><ArrowBackRounded fontSize="inherit" /></button>
         <button type="button" aria-label={playing ? 'Pause conveyor' : 'Play conveyor'} onClick={() => setPlaying(!playing)}>{playing ? <PauseRounded fontSize="inherit" /> : <PlayArrowRounded fontSize="inherit" />}</button>

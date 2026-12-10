@@ -25,17 +25,24 @@ export function structuredData(pathname, origin) {
   ];
   if (path === '/about') page['@type'] = 'AboutPage';
   if (path === '/contact') page['@type'] = 'ContactPage';
+  if (path === '/contact/faq') {
+    page['@type'] = 'FAQPage';
+    page.mainEntity = faqs.map(({ question, answer }) => ({
+      '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
+    }));
+  }
   if (path === '/gallery') page['@type'] = 'ImageGallery';
-  if (path === '/') page.hasPart = faqs.map(({ question, answer }, index) => ({
-    '@type': 'Question', '@id': url('/#home-faq-question-' + index), name: question,
-    acceptedAnswer: { '@type': 'Answer', text: answer },
-  }));
   const brand = path.split('/')[2];
-  if (path.startsWith('/products')) {
+  const product = products.find((item) => item.path === path);
+  if (product) {
+    page.mainEntity = { '@type': 'Product', '@id': meta.canonical + '#product', name: product.name,
+      description: product.description, image: meta.image, url: meta.canonical,
+      brand: { '@type': 'Brand', name: brandNames[brand] }, manufacturer: org };
+  } else if (path.startsWith('/products')) {
     page['@type'] = 'CollectionPage';
     if (isBrand(brand)) page.mainEntity = { '@type': 'ItemList',
       itemListElement: products.filter((p) => p.brand === brand).map((p, index) => ({
-        '@type': 'ListItem', position: index + 1, name: p.name,
+        '@type': 'ListItem', position: index + 1, name: p.name, url: url(p.path),
       })) };
   }
   return { '@context': 'https://schema.org', '@graph': graph };

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import UploadFileOutlined from '@mui/icons-material/UploadFileOutlined';
 import { hasResumeHeader, RESUME_ACCEPT, resumeFileError } from '../../utils/resumeValidation.js';
 
-export default function CareerApplicationForm({ job, onBusyChange }) {
+export default function CareerApplicationForm({ job, onBusyChange, onSuccess }) {
   const fileInput = useRef(null);
   const chooseButton = useRef(null);
   const inFlight = useRef(false);
@@ -58,6 +58,7 @@ export default function CareerApplicationForm({ job, onBusyChange }) {
         throw new Error(result?.error || 'Your application could not be submitted. Please try again.');
       }
       setReceipt(result.applicationId);
+      onSuccess('Thank you! We received your application and résumé.');
     } catch (failure) {
       setError(failure instanceof TypeError ? 'Unable to connect. Check your connection and try again. Your details and document are still here.' : failure.message);
     } finally {

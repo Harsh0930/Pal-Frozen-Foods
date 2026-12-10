@@ -32,7 +32,7 @@ export default function SupplyNetwork() {
         {cities.map((place) => <button key={place.name} type="button" aria-pressed={city === place}
           onClick={() => select(place)}><span>{place.name}</span><small>{place.role}</small></button>)}
       </div>
-      <Link className="underlined-link" to="/contact?tab=distributor">Ask about supply in your area <ArrowOutwardRounded fontSize="small" /></Link>
+      <Link className="underlined-link" to="/contact/distributor">Ask about supply in your area <ArrowOutwardRounded fontSize="small" /></Link>
     </div>
     <div className="network-atlas">
       <div className="network-map">

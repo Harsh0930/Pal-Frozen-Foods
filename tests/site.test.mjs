@@ -5,6 +5,28 @@ import { createEmailDraft, contactEmail } from '../src/utils/emailDraft.js';
 import { getPageMetadata, pageMetadata } from '../src/data/pageMetadata.js';
 import { products } from '../src/data/products.js';
 import { productFilters } from '../src/data/productFilters.js';
+import { crawlerFiles } from '../scripts/crawler-files.mjs';
+import { structuredData } from '../src/data/structuredData.js';
+import { legacyRoutes } from '../server/legacyRoutes.js';
+import { faqs } from '../src/data/faqs.js';
+
+test('crawler files, redirects and structured data resolve to the public catalogue', () => {
+  const origin = 'https://example.com';
+  const files = crawlerFiles(origin);
+  assert.ok(files['robots.txt'].includes('Sitemap: ' + origin + '/sitemap.xml'));
+  const sitemap = [...files['sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.deepEqual(sitemap, Object.keys(pageMetadata).map((path) => origin + path));
+  for (const product of products) {
+    assert.ok(files['llms-full.txt'].includes(origin + product.path));
+    const graph = structuredData(product.path, origin)['@graph'];
+    assert.equal(graph.find((item) => item.mainEntity)?.mainEntity.name, product.name);
+  }
+  const faqPage = structuredData('/contact/faq', origin)['@graph'].find((item) => item['@type'] === 'FAQPage');
+  assert.deepEqual(faqPage.mainEntity.map((item) => item.acceptedAnswer.text), faqs.map((faq) => faq.answer));
+  for (const destination of legacyRoutes.values()) {
+    if (destination.startsWith('/')) assert.ok(Object.hasOwn(pageMetadata, destination), destination);
+  }
+});
 
 test('email drafts preserve Unicode, line breaks and URL punctuation without adding recipients', () => {
   const draft = createEmailDraft([

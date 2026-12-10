@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { enquirySubmission, submitToWix } from '../../utils/wixForms.js';
 import { contactEmail } from '../../utils/emailDraft.js';
 
-export default function EnquiryForm({ children, kind, submitLabel }) {
+export default function EnquiryForm({ children, kind, submitLabel, onSuccess }) {
   const [state, setState] = useState('idle');
   const sending = useRef(false);
   async function submit(event) {
@@ -15,19 +15,20 @@ export default function EnquiryForm({ children, kind, submitLabel }) {
     try {
       await submitToWix(enquirySubmission(kind, fields));
       form.reset();
-      setState('sent');
+      setState('idle');
+      onSuccess(kind === 'distributor' ? 'Thank you! We received your distributor enquiry.' : 'Thank you! We received your enquiry.');
     } catch {
       setState('error');
     } finally {
       sending.current = false;
     }
   }
-  return <form className="form-card" onSubmit={submit} onChange={() => setState('idle')} aria-busy={state === 'sending'}>
+  return <form method="post" className="form-card" onSubmit={submit} onChange={() => setState('idle')} aria-busy={state === 'sending'}>
+    <noscript><p>Please enable JavaScript to submit this form, or email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p></noscript>
     <fieldset className="enquiry-fields" disabled={state === 'sending'}>
       {children}
       <button className="button-primary form-submit" type="submit">{state === 'sending' ? 'Sending…' : submitLabel}</button>
     </fieldset>
-    {state === 'sent' && <p role="status">Thank you. Your enquiry has been received.</p>}
     {state === 'error' && <p role="alert">We couldn’t confirm your enquiry. Your details are still here. Try again or email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>}
   </form>;
 }

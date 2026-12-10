@@ -16,10 +16,10 @@ const topics = [
 
 function Reply({ topic }) {
   if (topic === 'availability') {
-    return <>Our products are available through stores supplied by our depots. <Link to="/contact?tab=faq">Ask us about availability</Link> near you.</>;
+    return <>Our products are available through stores supplied by our depots. <Link to="/contact/faq">Ask us about availability</Link> near you.</>;
   }
   if (topic === 'bulk') {
-    return <>We’d be happy to discuss your requirements. <Link to="/contact?tab=distributor">Tell us about your business</Link> and our team can help.</>;
+    return <>We’d be happy to discuss your requirements. <Link to="/contact/distributor">Tell us about your business</Link> and our team can help.</>;
   }
   return <>You can email us at <a href={`mailto:${contactEmail}`}>{contactEmail}</a> or call <a href="tel:+919520890048">+91 9520890048</a>.</>;
 }

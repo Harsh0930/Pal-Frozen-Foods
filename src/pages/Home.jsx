@@ -125,7 +125,7 @@ export default function Home() {
         <p>Farm-grown vegetables and feel-good snacks, frozen fresh in Uttarakhand.</p>
         <div className="home-hero-actions">
           <Link to="/products" className="button-primary">Explore the range <ArrowOutwardRounded aria-hidden="true" /></Link>
-          <Link className="home-hero-partner-link" to="/contact?tab=distributor">Partner with us <span aria-hidden="true" className="inline-icon"><ArrowOutwardRounded fontSize="inherit" /></span></Link>
+          <Link className="home-hero-partner-link" to="/contact/distributor">Partner with us <span aria-hidden="true" className="inline-icon"><ArrowOutwardRounded fontSize="inherit" /></span></Link>
         </div>
         <div className="hero-range-switch" data-range={activeHero.key} role="group" aria-label="Choose a product range">
           {heroBrands.map((brand, index) => <button
@@ -190,8 +190,8 @@ export default function Home() {
       </div>
       <div className="home-buyer-list">
         <article className="home-buyer reveal"><span>01</span><div><h3>Households and retail shelves</h3><p>Pal Fresh and Frozzo are made for everyday cooking and are sold through stores. If you’re a shopper, ask your local retailer. If you run a store, we’d love to hear from you.</p></div><Link to="/contact">Get in touch <ArrowOutwardRounded aria-hidden="true" /></Link></article>
-        <article className="home-buyer reveal"><span>02</span><div><h3>Hotels, restaurants and caterers</h3><p>Institutional packs are larger and built for kitchens that cook at scale. Consistent size, texture and taste make menus easier to plan.</p></div><Link to="/contact?tab=distributor">Discuss supply <ArrowOutwardRounded aria-hidden="true" /></Link></article>
-        <article className="home-buyer reveal"><span>03</span><div><h3>Distributors, wholesalers and overseas buyers</h3><p>Bulk orders move through our depots, and international enquiries are handled through Pal Fresh Global Trading LLC. We also showcased our range at Gulfood 2025 in Dubai.</p></div><Link to="/contact?tab=distributor">Start a conversation <ArrowOutwardRounded aria-hidden="true" /></Link></article>
+        <article className="home-buyer reveal"><span>02</span><div><h3>Hotels, restaurants and caterers</h3><p>Institutional packs are larger and built for kitchens that cook at scale. Consistent size, texture and taste make menus easier to plan.</p></div><Link to="/contact/distributor">Discuss supply <ArrowOutwardRounded aria-hidden="true" /></Link></article>
+        <article className="home-buyer reveal"><span>03</span><div><h3>Distributors, wholesalers and overseas buyers</h3><p>Bulk orders move through our depots, and international enquiries are handled through Pal Fresh Global Trading LLC. We also showcased our range at Gulfood 2025 in Dubai.</p></div><Link to="/contact/distributor">Start a conversation <ArrowOutwardRounded aria-hidden="true" /></Link></article>
       </div>
     </section>
 
@@ -210,7 +210,7 @@ export default function Home() {
     <section className="home-faqs section-pad" id="faqs" aria-labelledby="home-faq-heading">
       <div className="home-faq-heading">
         <span className="eyebrow">A FEW THINGS YOU MAY BE WONDERING</span><h2 id="home-faq-heading">Frequently asked<br /><em>questions.</em></h2>
-        <Link className="underlined-link" to="/contact?tab=faq">Browse all FAQs <span className="inline-icon"><ArrowForwardRounded fontSize="inherit" /></span></Link>
+        <Link className="underlined-link" to="/contact/faq">Browse all FAQs <span className="inline-icon"><ArrowForwardRounded fontSize="inherit" /></span></Link>
       </div>
       <div className="home-faq-list">
         {faqs.map((faq, index) => <details className="home-faq-item" key={faq.question}>

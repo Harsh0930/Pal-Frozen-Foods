@@ -87,7 +87,7 @@ export default function Navbar() {
           </NavLink>
         ))}
       </nav>
-      <Link to="/contact?tab=distributor" className="nav-cta">Become a partner <ArrowOutwardRounded aria-hidden="true" /></Link>
+      <Link to="/contact/distributor" className="nav-cta">Become a partner <ArrowOutwardRounded aria-hidden="true" /></Link>
       <button ref={menuButtonRef} aria-controls="mobile-navigation" className={`menu-toggle${menuOpen ? ' menu-open' : ''}`} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
         {menuOpen ? <CloseRounded /> : <MenuRounded />}
       </button>
@@ -117,7 +117,7 @@ export default function Navbar() {
           <NavLink to={item.href} onClick={() => setMenuOpen(false)}>{item.label}<ArrowOutwardRounded aria-hidden="true" /></NavLink>
           </div>;
         })}
-        <Link className="mobile-partner" to="/contact?tab=distributor" onClick={() => setMenuOpen(false)}>Become a partner <ArrowOutwardRounded aria-hidden="true" /></Link>
+        <Link className="mobile-partner" to="/contact/distributor" onClick={() => setMenuOpen(false)}>Become a partner <ArrowOutwardRounded aria-hidden="true" /></Link>
       </nav>}
   </header>;
 }

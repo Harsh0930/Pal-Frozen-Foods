@@ -1,6 +1,7 @@
 import React from 'react';
 import ArrowOutwardRounded from '@mui/icons-material/ArrowOutwardRounded';
 import { motion } from 'framer-motion';
+import ProductQuickLink from './ProductQuickLink.jsx';
 export default function ProductTile({ product, onOpen, compact = false }) {
   const isFresh = product.brand === 'pal-fresh';
   return <motion.article className={`product-card ${isFresh ? 'fresh-card' : 'frozzo-card'}${compact ? ' compact-card' : ''}`} whileHover={{ y: -6 }} transition={{ type: 'spring', stiffness: 280, damping: 22 }}>
@@ -11,7 +12,7 @@ export default function ProductTile({ product, onOpen, compact = false }) {
     <div className="product-info">
       <span className="product-category">{isFresh ? 'PAL FRESH' : 'FROZZO'}</span>
       <h3>{product.name}</h3>
-      <button className="text-link" onClick={() => onOpen(product)}>Product details <span className="inline-icon"><ArrowOutwardRounded fontSize="inherit" /></span></button>
+      <ProductQuickLink className="text-link" product={product} onOpen={onOpen}>Product details <span className="inline-icon"><ArrowOutwardRounded fontSize="inherit" /></span></ProductQuickLink>
     </div>
   </motion.article>;
 }

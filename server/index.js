@@ -4,6 +4,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApplicationsHandler } from './applications.js';
 import { pageMetadata } from '../src/data/pageMetadata.js';
+import { contactTopics } from '../src/data/contactTopics.js';
+import { isBrand } from '../src/data/brands.js';
+import { legacyRoutes } from './legacyRoutes.js';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const types = {
@@ -24,8 +27,25 @@ export function createWebsiteServer(options) {
           response.end();
           return;
         }
-        const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+        const url = new URL(request.url, 'http://localhost');
+        const pathname = decodeURIComponent(url.pathname);
         const route = pathname.replace(/\/+$/, '') || '/';
+        if (legacyRoutes.has(route)) {
+          response.writeHead(301, { Location: legacyRoutes.get(route) + url.search });
+          response.end();
+          return;
+        }
+        const topic = route === '/contact' && contactTopics.find(({ id }) => id === url.searchParams.get('tab'));
+        const brand = route === '/products' && url.searchParams.get('brand');
+        const cleanPath = route.replace(/\/index\.html$/, '') || '/';
+        if (topic || isBrand(brand) || (Object.hasOwn(pageMetadata, cleanPath) && pathname !== cleanPath)) {
+          let destination = cleanPath;
+          if (topic) { destination = topic.path; url.searchParams.delete('tab'); }
+          if (isBrand(brand)) { destination = '/products/' + brand; url.searchParams.delete('brand'); }
+          response.writeHead(301, { Location: destination + url.search });
+          response.end();
+          return;
+        }
         const relativePath = Object.hasOwn(pageMetadata, route) ? `${route.slice(1)}/index.html` : pathname.slice(1);
         const target = path.resolve(dist, relativePath.replace(/^\//, ''));
         const relative = path.relative(dist, target);
@@ -33,7 +53,7 @@ export function createWebsiteServer(options) {
           response.writeHead(404); response.end(); return;
         }
         let file = target;
-        let status = 200;
+        let status = pathname === '/404.html' ? 404 : 200;
         try {
           if (!(await stat(file)).isFile()) throw new Error('Not a file');
         } catch {

@@ -7,7 +7,7 @@ export { brandNames };
 
 export function BrandProvider({ children }) {
   const { pathname } = useLocation();
-  const [brand, setBrand] = useState(pathname.replace(/\/+$/, '') === '/products/frozzo' ? 'frozzo' : 'pal-fresh');
+  const [brand, setBrand] = useState(pathname.split('/')[2] === 'frozzo' ? 'frozzo' : 'pal-fresh');
 
   useEffect(() => {
     document.documentElement.dataset.brand = brand;

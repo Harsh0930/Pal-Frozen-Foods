@@ -8,18 +8,21 @@ import ContactBot from './components/common/ContactBot.jsx';
 import ScrollReveal from './components/common/ScrollReveal.jsx';
 import Home from './pages/Home.jsx';
 import NotFound from './pages/NotFound.jsx';
+import { contactTopics } from './data/contactTopics.js';
 import PageMetadata from './components/common/PageMetadata.jsx';
 import PageErrorBoundary from './components/common/PageErrorBoundary.jsx';
 const About = lazy(() => import('./pages/About.jsx'));
 const PalFarms = lazy(() => import('./pages/PalFarms.jsx'));
 const ProductsPage = lazy(() => import('./pages/ProductsPage.jsx'));
+const ProductPage = lazy(() => import('./pages/ProductPage.jsx'));
 const ContactPage = lazy(() => import('./pages/ContactPage.jsx'));
 const GalleryPage = lazy(() => import('./pages/GalleryPage.jsx'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy.jsx'));
 export default function App() {
   const location = useLocation();
 
-  const section = location.pathname.startsWith('/products/') ? '/products' : location.pathname;
+  const section = contactTopics.some(({ path }) => path === location.pathname) ? '/contact' :
+    ['/products/pal-fresh', '/products/frozzo'].includes(location.pathname) ? '/products' : location.pathname;
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [section]);
 
   return <BrandProvider>
@@ -35,7 +38,8 @@ export default function App() {
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/products/pal-fresh" element={<ProductsPage range="pal-fresh" />} />
           <Route path="/products/frozzo" element={<ProductsPage range="frozzo" />} />
-          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/products/:brand/:id" element={<ProductPage />} />
+          {contactTopics.map(({ path }) => <Route key={path} path={path} element={<ContactPage />} />)}
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="*" element={<NotFound />} />

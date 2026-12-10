@@ -66,9 +66,9 @@ The catalogue currently contains 32 products. Pack sizes, nutrition, cooking dir
 
 ## Production deployment
 
-Run the Node server above to serve the complete `dist/` directory together with the upload API. Deploying `dist/` alone supports browsing but does not enable application submissions. The build creates a separate HTML entry for each known route with its own title, description, canonical URL and social metadata, plus `404.html`, `robots.txt` and `sitemap.xml`. Page content still renders in React; these HTML entries provide metadata, not full server-rendered content.
+Run the Node server above to serve the complete `dist/` directory, permanent redirects for former Wix URLs, and the upload API. The build prerenders public pages with their content, metadata and structured data. It also generates `404.html`, `robots.txt`, `sitemap.xml`, `llms.txt` and `llms-full.txt`. A static-only host needs equivalent redirect rules and a separate application API.
 
-Set `VITE_SITE_URL` in `.env.local` or the build environment to the production origin, without a path. The default is https://palfrozenfoods.in, matching the existing privacy-policy content. See `.env.example`. Rebuild after changing this value.
+Set `VITE_SITE_URL` in `.env.local` or the build environment to the production origin, without a path. The default is https://www.palfrozenfoods.in. Rebuild after changing this value.
 
 Configure the host to serve real assets first, map known paths such as `/products` to `/products/index.html`, and use `/404.html` with HTTP status 404 for unknown paths. Do not rewrite every request to the homepage: that loses per-route metadata and can serve HTML for missing assets. Query strings must not change this mapping. The Vite preview server is a development verification tool, not the production hosting configuration.
 
