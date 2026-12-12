@@ -14,6 +14,8 @@ import BrandLogo from '../components/common/BrandLogo.jsx';
 import BrandToggle from '../components/products/BrandToggle.jsx';
 import ProductCarousel from '../components/products/ProductCarousel.jsx';
 import MomoStory from '../components/products/MomoStory.jsx';
+import BurgerStory from '../components/products/BurgerStory.jsx';
+import '../styles/pal-fresh-hero.css';
 import ProductDialog from '../components/products/ProductDialog.jsx';
 import ProductTile from '../components/products/ProductTile.jsx';
 import { products, productBrandInfo } from '../data/products.js';
@@ -64,10 +66,25 @@ export default function ProductsPage({ range }) {
     navigate(`/products/${value}`);
   };
   return <main className={`products-page products-${brand}`}>
-    <section className="products-hero">
+    {brand === 'pal-fresh' ? <section className="fresh-range-hero">
+      <div className="fresh-range-inner">
+        <div className="fresh-range-copy">
+          <span className="fresh-range-eyebrow"><i /> FROM OUR FARMS TO YOUR FREEZER</span>
+          <h1 ref={brandHeading} tabIndex={-1}>Pal Fresh.<br /><em>Ready when you are.</em></h1>
+          <p>Frozen vegetables for the meals you make and the moments you share.</p>
+          <a href="#catalog" className="fresh-range-action">Explore the range <span aria-hidden="true">↗</span></a>
+          <div className="fresh-range-caption"><span>PAL FRESH</span><i /><span>FROZEN VEGETABLES</span></div>
+        </div>
+        <div className="fresh-range-art">
+          <div className="fresh-range-image"><img src="/pal-fresh-products/thumbnails/Green-Peas.webp" alt="Pal Fresh frozen green peas" fetchPriority="high" /></div>
+          <div className="fresh-range-label"><span>EXPLORE OUR RANGE</span><strong>Everyday goodness.</strong></div>
+        </div>
+      </div>
+    </section> : <section className="products-hero">
       <div className="products-hero-copy"><span className="eyebrow">A GOOD PLACE TO START</span><h1 ref={brandHeading} tabIndex={-1}>{range ? <>{range === 'frozzo' ? 'Frozzo' : 'Pal Fresh'}<br /><em>{range === 'frozzo' ? 'Frozen snacks' : 'Frozen vegetables'}</em></> : <>Meet your<br /><em>new favourites.</em></>}</h1><p>Good things for the everyday, the together, and everything in between.</p><a className="products-hero-action" href="#catalog">Browse the range <span aria-hidden="true" className="inline-icon"><ArrowDownwardRounded fontSize="inherit" /></span></a></div>
       <div className="products-hero-deco"><BrandLogo brand={brand} className="products-hero-logo" /><small>{brand === 'pal-fresh' ? 'NATURE, READY WHEN YOU ARE' : 'GOOD TIMES, STRAIGHT FROM THE FREEZER'}</small></div>
-    </section>
+    </section>}
+    {brand === 'pal-fresh' && <BurgerStory />}
     {range === 'frozzo' && <MomoStory />}
     <div className="catalog" id="catalog">
       <div className="catalog-switch"><BrandToggle brand={brand} onChange={switchBrand} /><span>Two little worlds, one very good freezer.</span></div>

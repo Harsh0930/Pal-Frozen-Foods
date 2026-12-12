@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { products } from '../data/products.js';
+import { productDetails } from '../data/productDetails.js';
 import { brandNames } from '../data/brands.js';
 import NotFound from './NotFound.jsx';
 
@@ -24,5 +25,9 @@ export default function ProductPage() {
           <Link className="underlined-link" to={`/products/${brand}`}>Explore {brandNames[brand]} products</Link></div>
       </div>
     </section>
+    {productDetails[product.id] && <section className="product-more" aria-labelledby="product-more-title">
+      <div><span className="eyebrow">MORE TO ENJOY</span><h2 id="product-more-title">{productDetails[product.id][0]}</h2></div>
+      <div><p>{productDetails[product.id][1]}</p><p className="product-more-note">For preparation and storage guidance, follow the instructions on your pack.</p></div>
+    </section>}
   </main>;
 }

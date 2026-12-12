@@ -61,10 +61,15 @@ html[data-brand=frozzo] .home-page .home-fact strong {color:#225f70}
   font-weight: 600;
 }
 .submission-toast > svg { color: #d6f1a4; }
-.product-page { background: #f6f7f2; padding: clamp(7rem, 12vw, 11rem) 6% clamp(3rem, 8vw, 7rem); }
+.product-page { background: #f6f7f2; padding: clamp(1rem, 2vw, 2rem) 6% clamp(3rem, 8vw, 7rem); }
 .product-page-detail { max-width: 72rem; margin: auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); }
 .product-page-detail .dialog-photo img { max-height: 32rem; }
 .product-page-detail h1 { font-size: clamp(2.25rem, 5vw, 4.5rem); line-height: 1.04; margin: .75rem 0; }
+.product-more { max-width: 72rem; margin: 5rem auto 0; padding: 2.5rem 0; border-top: 1px solid rgba(25,55,40,.18); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); }
+.product-more h2 { max-width: 20ch; margin: .8rem 0 0; font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.15; }
+.product-more p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
+.product-more .product-more-note { margin-top: 1rem; font-size: 13px; }
+@media (max-width: 700px) { .product-more { grid-template-columns: 1fr; gap: 1.25rem; margin-top: 3rem; } }
 @media (max-width: 700px) { .product-page-detail { grid-template-columns: 1fr; } }
 
 .product-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: 1.25rem max(6%, calc((100% - 1280px) / 2)); color: #52665b; font-size: .875rem; }
