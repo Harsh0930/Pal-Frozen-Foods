@@ -398,7 +398,7 @@ html[data-brand="frozzo"] .home-hero-stage-link:hover { color: var(--night); }
 .category-filters, .pack-filters, .gallery-filters, .faq-categories { display: flex; flex-wrap: wrap; gap: 6px; }
 .category-filters button, .pack-filters button, .gallery-filters button, .faq-categories button { padding: 9px 12px; border: 1px solid transparent; border-radius: 99px; background: transparent; color: #77847a; font-size: 11px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: color .2s,background .2s,border .2s; }
 .category-filters button:hover, .pack-filters button:hover, .gallery-filters button:hover, .faq-categories button:hover { color: var(--product-accent); }
-.category-filters .filter-active, .pack-filters .filter-active, .gallery-filters .filter-active, .faq-categories .filter-active { border-color: rgba(var(--forest-rgb),.15); background: rgba(var(--green-rgb),.1); color: var(--forest); }
+.category-filters .filter-active, .pack-filters .filter-active, .gallery-filters .filter-active, .faq-categories .filter-active, .faq-categories .filter-active:hover { border-color: rgba(var(--forest-rgb),.15); background: rgba(var(--green-rgb),.1); color: var(--forest); }
 .products-frozzo .category-filters .filter-active, .products-frozzo .pack-filters .filter-active { border-color: rgba(99,181,201,.3); background: rgba(99,181,201,.14); color: var(--cyan); }
 .pack-filters { margin-left: auto; }
 .catalog-result { display: flex; justify-content: space-between; margin: 19px 0 16px; color: #879289; font: 600 13px "DM Sans",sans-serif; }
@@ -1112,3 +1112,12 @@ html[data-brand="frozzo"] .contact-bot-toggle { --chat-ink: #123a46; --chat-acce
 
 .page-hero.page-hero-custom { min-height: clamp(650px, 46vw, 820px); }
 @media (max-width: 700px) { .page-hero.page-hero-custom { min-height: 650px; } .story-hero-custom img { object-position: 70% center; } }
+
+/* Floating contact launcher */
+.contact-bot-toggle { border: 2px solid #ffffffd9; border-radius: 50%; background: var(--chat-ink); box-shadow: 0 8px 24px #0c271d45, 0 0 0 4px #153e2c18; }
+.contact-toggle-mark { width: 38px; height: 38px; border-radius: 50%; background: var(--chat-accent); }
+.contact-toggle-mark .contact-toggle-chat { width: 23px; height: 23px; opacity: 1; transform: none; }
+.contact-toggle-mark .contact-toggle-close { opacity: 0; transform: rotate(-45deg) scale(.7); }
+.contact-bot-toggle[aria-expanded=true] .contact-toggle-chat { opacity: 0; transform: rotate(45deg) scale(.7); }
+.contact-bot-toggle[aria-expanded=true] .contact-toggle-close { opacity: 1; transform: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .contact-bot-toggle:hover .contact-toggle-mark { transform: scale(1.08); } }

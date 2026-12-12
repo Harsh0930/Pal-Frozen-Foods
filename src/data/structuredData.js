@@ -23,6 +23,22 @@ export function structuredData(pathname, origin) {
       brand: Object.values(brandNames).map((name) => ({ '@type': 'Brand', name })) },
     { ...site, '@type': 'WebSite', name: 'Pal Frozen Foods', url: url('/'), publisher: org }, page,
   ];
+  const crumbs = [{ name: 'Home', path: '/' }];
+  const segments = path.split('/').filter(Boolean);
+  let current = '';
+  for (const segment of segments) {
+    current += `/${segment}`;
+    const entry = getPageMetadata(current, origin);
+    if (entry.canonical) {
+      const itemProduct = products.find((item) => item.path === current);
+      crumbs.push({ name: itemProduct?.name || (isBrand(segment) ? brandNames[segment] : current === '/products' ? 'Products' : entry.title.split(' | ')[0]), path: current });
+    }
+  }
+  if (products.some((item) => item.path === path)) {
+    page.breadcrumb = { '@id': `${meta.canonical}#breadcrumb` };
+    graph.push({ '@id': `${meta.canonical}#breadcrumb`, '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, name: crumb.name, item: url(crumb.path) })) });
+  }
   if (path === '/about') page['@type'] = 'AboutPage';
   if (path === '/contact') page['@type'] = 'ContactPage';
   if (path === '/contact/faq') {

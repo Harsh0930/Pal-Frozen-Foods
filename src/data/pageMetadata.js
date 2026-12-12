@@ -31,6 +31,6 @@ export function getPageMetadata(pathname, siteUrl = defaultSiteUrl) {
     canonical: entry ? new URL(path, siteUrl).href : null,
     robots: entry ? 'index, follow' : 'noindex, follow',
     image: new URL(product?.image || (path === '/products/frozzo' ? '/images/frozzo-home-hero.webp' :
-      ['/about', '/pal-farms'].includes(path) ? '/images/farm-landscape.webp' : '/images/pal-fresh-home-hero.webp'), siteUrl).href,
+      path === '/pal-farms' ? '/images/pal-fresh-farms-banner.webp' : path === '/about' ? '/images/farm-landscape.webp' : '/images/pal-fresh-home-hero.webp'), siteUrl).href,
   };
 }

@@ -108,8 +108,8 @@ export default function ContactBot() {
       onClick={() => setOpen((isOpen) => !isOpen)}
     >
       <span className="contact-toggle-mark" aria-hidden="true">
-        <span className="contact-toggle-dots" />
-        <CloseRounded />
+        <ForumRounded className="contact-toggle-chat" />
+        <CloseRounded className="contact-toggle-close" />
       </span>
     </button>
   </div>;

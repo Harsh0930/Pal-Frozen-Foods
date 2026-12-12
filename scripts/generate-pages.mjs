@@ -56,9 +56,9 @@ async function render(path) {
   ];
   const schema = structuredData(path, siteUrl);
   const hero = path === '/' ? 'pal-fresh-home-hero' :
-    ['/about', '/pal-farms'].includes(path) ? 'farm-landscape' : null;
+    path === '/about' ? 'farm-landscape' : null;
   const breakpoint = path === '/' ? 600 : 700;
-  const preload = hero ? `<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width: ${breakpoint}px)" href="/images/${hero}-mobile.avif">
+  const preload = path === '/pal-farms' ? '<link rel="preload" as="image" fetchpriority="high" href="/images/pal-fresh-farms-banner.webp">' : hero ? `<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width: ${breakpoint}px)" href="/images/${hero}-mobile.avif">
     <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: ${breakpoint + 1}px)" href="/images/${hero}.avif">` : '';
   if (schema) tags.push(`<script type="application/ld+json" id="page-schema">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`);
   const content = await renderPage(path);

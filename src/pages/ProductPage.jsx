@@ -9,6 +9,9 @@ export default function ProductPage() {
   const product = products.find((item) => item.id === id && item.brand === brand);
   if (!product) return <NotFound />;
   return <main className={`product-page product-dialog-${brand}`}>
+    <nav className="product-breadcrumb" aria-label="Breadcrumb">
+      <Link to="/">Home</Link><span aria-hidden="true">/</span><Link to="/products">Products</Link><span aria-hidden="true">/</span><Link to={`/products/${brand}`}>{brandNames[brand]}</Link><span aria-hidden="true">/</span><span aria-current="page">{product.name}</span>
+    </nav>
     <section className="product-page-detail">
       <div className="dialog-photo"><picture><source media="(max-width: 700px)" srcSet={product.browseImage} />
         <img src={product.detailImage || product.image} alt={product.name} fetchPriority="high" /></picture></div>

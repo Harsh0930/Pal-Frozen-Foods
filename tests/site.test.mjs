@@ -67,3 +67,14 @@ test('every catalogue image exists and every product belongs to an available fil
     }
   }
 });
+
+test('product breadcrumbs and Pal Farms metadata use the correct destinations', () => {
+  const origin = 'https://example.com';
+  const product = products.find((item) => item.brand === 'frozzo');
+  const graph = structuredData(product.path, origin)['@graph'];
+  const breadcrumb = graph.find((item) => item['@type'] === 'BreadcrumbList');
+  assert.deepEqual(breadcrumb.itemListElement.map((item) => item.item), [
+    `${origin}/`, `${origin}/products`, `${origin}/products/frozzo`, `${origin}${product.path}`,
+  ]);
+  assert.equal(getPageMetadata('/pal-farms', origin).image, `${origin}/images/pal-fresh-farms-banner.webp`);
+});
