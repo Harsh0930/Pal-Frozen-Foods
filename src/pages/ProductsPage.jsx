@@ -22,10 +22,16 @@ export default function ProductsPage({ range }) {
   const { brand: themeBrand, setBrand } = useBrand();
   const brand = range || themeBrand;
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const [nameFilter, setNameFilter] = useState('all');
-  const [selected, setSelected] = useState(null);
+  const selected = products.find((item) => item.brand === brand && item.id === searchParams.get('product')) || null;
+  const setSelected = (product) => {
+    const next = new URLSearchParams(searchParams);
+    if (product) next.set('product', product.id);
+    else next.delete('product');
+    setSearchParams(next, { preventScrollReset: true });
+  };
   const [view, setView] = useState('carousel');
   const brandHeading = useRef(null);
   const switchedBrand = useRef(false);

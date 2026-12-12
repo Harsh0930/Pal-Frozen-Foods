@@ -3,6 +3,7 @@ import BrandStoryPage from '../components/common/BrandStoryPage.jsx';
 
 export default function PalFarms() {
   return <BrandStoryPage
+    heroImage="/images/pal-fresh-farms-banner.webp"
     heroEyebrow="PAL FARMS"
     heroTitle={<>Where good food<br />starts its journey.</>}
     heroCopy="Our farms are the heart of everything we do. From soil to harvest, we tend every acre with care—so the vegetables that reach your freezer are as fresh as the day they were picked."

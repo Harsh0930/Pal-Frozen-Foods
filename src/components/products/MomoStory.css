@@ -82,3 +82,15 @@
   .momo-step:nth-child(even) .momo-caption { align-self: flex-end; }
   .momo-caption p { max-width: 44ch; }
 }
+.momo-heading { position: relative; }
+.momo-heading p { max-width: 42rem; font-size: clamp(1rem, 1.3vw, 1.2rem); }
+.momo-nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+.momo-nav a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .55rem 1rem; border: 1px solid #628480; border-radius: 999px; color: #e4eee7; font: 500 .85rem "DM Sans", sans-serif; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+.momo-nav a span { color: #f5c385; font-size: .7rem; }
+.momo-nav a:hover, .momo-nav a:focus-visible { background: #f5c385; border-color: #f5c385; color: #09383d; }
+.momo-nav a:hover span, .momo-nav a:focus-visible span { color: #315b55; }
+.momo-nav a:focus-visible { outline: 2px solid #fff8e8; outline-offset: 3px; }
+.momo-caption { scroll-margin-top: 140px; }
+.momo-frame { --art-size: min(40cqw, 30rem, 60svh); }
+@media (max-width: 849px) { .momo-frame { --art-size: min(72cqw, 26rem); } .momo-nav { gap: .45rem; } .momo-nav a { padding-inline: .8rem; } }
+@media (prefers-reduced-motion: reduce) { .momo-nav a { transition: none; } }

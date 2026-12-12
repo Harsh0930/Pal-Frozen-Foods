@@ -47,9 +47,11 @@ export default function SupplyGlobe({ cities, city, select, onUnavailable }) {
       });
     }
     focus.current = (place) => {
-      // Look towards India, keeping nearby depots in view around the selection.
+      // Keep nearby Indian depots visible while centering international markets.
       stopFlight();
-      const destination = surface(place).lerp(surface({ lat: 22, lng: 78 }), .58).normalize().multiplyScalar(3.15);
+      const destination = surface(place);
+      if (!place.international) destination.lerp(surface({ lat: 22, lng: 78 }), .58);
+      destination.normalize().multiplyScalar(3.15);
       if (!positioned || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         positioned = true;
         camera.position.copy(destination);

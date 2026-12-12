@@ -14,6 +14,7 @@ const iqfSteps = [
 const certifications = ['FSSAI', 'ISO 22000', 'HACCP', 'GMP'];
 
 export default function BrandStoryPage({
+  heroImage,
   heroEyebrow,
   heroTitle,
   heroCopy,
@@ -25,8 +26,8 @@ export default function BrandStoryPage({
   metrics,
 }) {
   return <main className="about-page">
-    <section className="page-hero about-hero">
-      <picture className="story-hero-photo"><source type="image/avif" media="(max-width: 700px)" srcSet="/images/farm-landscape-mobile.avif" /><source type="image/avif" srcSet="/images/farm-landscape.avif" /><source media="(max-width: 700px)" srcSet="/images/farm-landscape-mobile.webp" /><img src="/images/farm-landscape.webp" alt="" fetchpriority="high" /></picture>
+    <section className={`page-hero about-hero${heroImage ? ' page-hero-custom' : ''}`}>
+      <picture className={`story-hero-photo${heroImage ? ' story-hero-custom' : ''}`}>{heroImage ? <img src={heroImage} alt="" fetchPriority="high" /> : <><source type="image/avif" media="(max-width: 700px)" srcSet="/images/farm-landscape-mobile.avif" /><source type="image/avif" srcSet="/images/farm-landscape.avif" /><source media="(max-width: 700px)" srcSet="/images/farm-landscape-mobile.webp" /><img src="/images/farm-landscape.webp" alt="" fetchPriority="high" /></>}</picture>
       <div className="hero-overlay" aria-hidden="true" />
       <div className="page-hero-copy">
         <span className="eyebrow">{heroEyebrow}</span>

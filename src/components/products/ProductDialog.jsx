@@ -1,24 +1,27 @@
 import React from 'react';
 import CloseRounded from '@mui/icons-material/CloseRounded';
+import ArrowOutwardRounded from '@mui/icons-material/ArrowOutwardRounded';
 import { Link } from 'react-router-dom';
-import { Button, Dialog, DialogContent, IconButton } from '@mui/material';
+import { Dialog, DialogContent, IconButton } from '@mui/material';
 import { brandNames } from '../../data/brands.js';
-import { productBrandInfo } from '../../data/products.js';
+import './ProductDialog.css';
+
 export default function ProductDialog({ product, onClose }) {
-  const brandInfo = product ? productBrandInfo[product.brand] : null;
   return <Dialog aria-labelledby="product-dialog-title" open={Boolean(product)} onClose={onClose} maxWidth="md" fullWidth PaperProps={{ className: `product-dialog product-dialog-${product?.brand || ''}` }}>
     {product && <DialogContent className="dialog-content">
       <IconButton className="dialog-close" aria-label="Close product details" onClick={onClose}><CloseRounded fontSize="inherit" /></IconButton>
-      <div className={`dialog-photo${product.detailImage ? '' : ' dialog-photo-overview'}`}><img src={product.detailImage || product.image} alt={product.name} /></div>
+      <div className={`dialog-photo${product.detailImage ? '' : ' dialog-photo-overview'}`}>
+        <span className="dialog-photo-label">{brandNames[product.brand]}</span>
+        <img src={product.detailImage || product.image} alt={product.name} />
+      </div>
       <div className="dialog-copy">
-        <span className="eyebrow">{brandInfo.title}</span>
+        <span className="dialog-kicker">{product.brand === 'frozzo' ? 'A little joy, ready to enjoy' : 'From the farm to your table'}</span>
         <h2 id="product-dialog-title">{product.name}</h2>
-        <p>{product.description}</p>
-        <p>For current pack sizes, ingredients, nutrition, cooking directions and shelf life, check the product label or contact our team.</p>
+        <p className="dialog-description">{product.description}</p>
+        <div className="dialog-product-note"><strong>Good to know</strong><p>For pack sizes, ingredients, nutrition, cooking directions and shelf life, check the product label or contact our team.</p></div>
         <div className="dialog-actions">
-          <Link className="official-product-link" to={product.path} onClick={onClose}>Open product page ↗</Link>
-          <Link className="official-product-link" to={`/products/${product.brand}`} onClick={onClose}>See all {brandNames[product.brand]} products ↗</Link>
-          <Button component={Link} to="/contact/distributor" variant="contained" className="button-primary" onClick={onClose}>Bulk / distributor inquiry ↗</Button>
+          <Link className="dialog-enquire" to="/contact/distributor"><span>Enquire about bulk supply</span><i><ArrowOutwardRounded fontSize="small" /></i></Link>
+          <Link className="dialog-detail-link" to={product.path}><span>View product page</span><i><ArrowOutwardRounded fontSize="small" /></i></Link>
         </div>
       </div>
     </DialogContent>}

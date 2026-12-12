@@ -12,14 +12,37 @@ const farmPhotos = [
   category: 'Farm Sourcing', title, alt, image: `/images/farm-sourcing-images/web/farm-sourcing-${file}.webp`,
 }));
 
+const palFreshPhotos = [
+  ['PAL FRESH RANGE IMAGE -01_.webp', 'Frozen green peas', 'Close-up of frozen green peas'],
+  ['PAL FRESH RANGE IMAGE -02_.webp', 'Frozen green beans', 'Close-up of frozen cut green beans'],
+  ['PAL FRESH RANGE IMAGE -03.webp', 'Frozen broccoli', 'Close-up of frozen broccoli florets'],
+  ['PAL FRESH RANGE IMAGE -04.webp', 'Green peas, ready to enjoy', 'Pal Fresh green peas pack with a bowl of peas'],
+  ['PAL FRESH RANGE IMAGE -05_.webp', 'Sweet corn on the table', 'Pal Fresh sweet corn pack beside a plate of corn'],
+  ['PAL FRESH RANG IMAGE -06.webp', 'A colourful mix', 'Pal Fresh mixed vegetables pack beside a bowl of vegetables'],
+].map(([file, title, alt]) => ({
+  category: 'Pal Fresh Range', title, alt, image: `/images/pal-fresh-range-images/${file}`,
+}));
+
+const plantPhotos = [
+  ['IQF PROCESSING PLANT-01_.webp', 'Packing sweet corn', 'Pal Fresh sweet corn packs on a packaging line'],
+  ['IQF PROCESSING PLANT-02.webp', 'Broccoli on the line', 'Broccoli florets moving along a processing conveyor'],
+  ['IQF PROCESSING PLANT-03.webp', 'Inside the processing plant', 'Vegetable processing and sorting equipment inside the plant'],
+  ['IQF PROCESSING PLANT-04.webp', 'A look inside the plant', 'Visitors and workers beside a vegetable processing line'],
+  ['IQF PROCESSING PLANT-05.webp', 'Checking the peas', 'Workers inspecting peas on a processing conveyor'],
+].map(([file, title, alt]) => ({
+  category: 'IQF Processing Plant', title, alt, image: `/images/IQF-Processing Plant-Images/${file}`,
+}));
+
 export const gallery = [
   farmPhotos[0],
-  { category: 'Pal Fresh Range', title: 'A little colour goes a long way', image: 'photo-1540420773420-3366772f4999' },
-  { category: 'IQF Processing Plant', title: 'Freshness, frozen in time', image: 'photo-1563636619-e9143da7973b' },
+  palFreshPhotos[0],
+  plantPhotos[0],
   { category: 'Frozzo Culinary', title: 'Golden-hour kind of crunch', image: 'photo-1630384060421-cb20d0e0649d' },
   farmPhotos[1],
   { category: 'Frozzo Culinary', title: 'Made for sharing moments', image: 'photo-1562967914-608f82629710' },
-  { category: 'Pal Fresh Range', title: 'Everyday goodness, made easy', image: 'photo-1459411621453-7b03977f4bfc' },
-  { category: 'IQF Processing Plant', title: 'Care at every step', image: 'photo-1581091226825-a6a2a5aee158' },
+  palFreshPhotos[1],
+  plantPhotos[1],
   ...farmPhotos.slice(2),
+  ...palFreshPhotos.slice(2),
+  ...plantPhotos.slice(2),
 ];
