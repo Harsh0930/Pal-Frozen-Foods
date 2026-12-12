@@ -58,6 +58,10 @@ npm start
 
 `npm start` serves the built website and upload API together on 127.0.0.1:3000. Configure `HOST`, `PORT` and `APPLICATIONS_DIR` through the process environment for your host. Use a persistent disk; an ephemeral server filesystem will lose applications on redeployment. For a separate frontend host, proxy `/api/applications` to this server. An upload will report a failure on static-only hosting rather than claim it was received.
 
+General enquiries are saved via `/api/general-enquiries` to the `generalqueries` MySQL table. Set `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DATABASE`, `MYSQL_USER` and `MYSQL_PASSWORD` in the Node server environment; do not expose these as Vite variables or commit credentials. The `Phone` column must permit NULL and store text (for example `VARCHAR(30)`). The MySQL host must be reachable from the Node server; 127.0.0.1 works only when MySQL is local to it. Proxy this API path to the Node server if the frontend is hosted separately. Configure per-client rate limits at the reverse proxy. A static-only deployment cannot process enquiries without a backend.
+
+For PHP-enabled Hostinger file uploads, `dist/general-enquiry.php` provides the enquiry endpoint. PHP needs PDO MySQL and mbstring. For the `public_html/demo` layout, copy `docs/pal-enquiries-config.example.php` to `pal-enquiries-config.php` in the parent of `public_html`, provided that directory is outside every public web root. Set its password privately on the server, restrict file permissions, and never upload it to the public site or commit it. Configure host-level rate limiting for the endpoint. Verify the document root and PHP execution before deployment; a static-only host cannot execute it. This PHP endpoint covers general enquiries only, not the Node-based careers upload API.
+
 The handler limits request size and allows ten submission attempts per remote address per 15 minutes. When using a reverse proxy, configure rate limits at that proxy for individual clients; the application deliberately does not trust arbitrary forwarded IP headers.
 
 ## Product information

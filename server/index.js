@@ -3,6 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApplicationsHandler } from './applications.js';
+import { createEnquiriesHandler } from './enquiries.js';
 import { pageMetadata } from '../src/data/pageMetadata.js';
 import { contactTopics } from '../src/data/contactTopics.js';
 import { isBrand } from '../src/data/brands.js';
@@ -19,8 +20,9 @@ const types = {
 
 export function createWebsiteServer(options) {
   const applications = createApplicationsHandler(options);
+  const enquiries = createEnquiriesHandler(options);
   const server = createServer((request, response) => {
-    applications(request, response, async () => {
+    enquiries(request, response, () => applications(request, response, async () => {
       try {
         if (!['GET', 'HEAD'].includes(request.method)) {
           response.writeHead(405, { Allow: 'GET, HEAD' });
@@ -85,7 +87,7 @@ export function createWebsiteServer(options) {
         if (!response.headersSent) response.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
         response.end('The website could not be loaded. Please try again later.');
       }
-    });
+    }));
   });
   server.requestTimeout = 60000;
   server.headersTimeout = 15000;

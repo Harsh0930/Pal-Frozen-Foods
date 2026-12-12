@@ -14,6 +14,7 @@ const navItems = [
   { label: 'Pal Farms', href: '/pal-farms' },
   { label: 'Products', href: '/products' },
   { label: 'Gallery', href: '/gallery' },
+  { label: 'Blog', href: 'https://blog.smpalgroup.com' },
   { label: 'Get In Touch', href: '/contact' },
 ];
 
@@ -81,6 +82,8 @@ export default function Navbar() {
               </li>)}
             </ul>
           </div>
+        ) : isExternalLink(item.href) ? (
+          <a key={item.href} href={item.href} className="nav-link">{item.label}</a>
         ) : (
           <NavLink key={item.href} to={item.href} className={({ isActive }) => `${isActive ? 'active ' : ''}nav-link`} end>
             {item.label}
@@ -114,7 +117,7 @@ export default function Navbar() {
             );
           }
         return <div key={item.href}>
-          <NavLink to={item.href} onClick={() => setMenuOpen(false)}>{item.label}<ArrowOutwardRounded aria-hidden="true" /></NavLink>
+          {isExternalLink(item.href) ? <a href={item.href}>{item.label}<ArrowOutwardRounded aria-hidden="true" /></a> : <NavLink to={item.href} onClick={() => setMenuOpen(false)}>{item.label}<ArrowOutwardRounded aria-hidden="true" /></NavLink>}
           </div>;
         })}
         <Link className="mobile-partner" to="/contact/distributor" onClick={() => setMenuOpen(false)}>Become a partner <ArrowOutwardRounded aria-hidden="true" /></Link>

@@ -3,6 +3,7 @@ import { crawlerFiles } from './scripts/crawler-files.mjs';
 import { defaultSiteUrl } from './src/data/pageMetadata.js';
 import react from '@vitejs/plugin-react';
 import { createApplicationsHandler } from './server/applications.js';
+import { createEnquiriesHandler } from './server/enquiries.js';
 
 export default defineConfig({
   plugins: [react(), {
@@ -17,8 +18,9 @@ export default defineConfig({
         res.end(req.method === 'HEAD' ? undefined : files[name]);
       });
       server.middlewares.use(createApplicationsHandler());
+      server.middlewares.use(createEnquiriesHandler());
     },
-    configurePreviewServer(server) { server.middlewares.use(createApplicationsHandler()); },
+    configurePreviewServer(server) { server.middlewares.use(createApplicationsHandler()); server.middlewares.use(createEnquiriesHandler()); },
   }],
   build: {
     cssCodeSplit: false,

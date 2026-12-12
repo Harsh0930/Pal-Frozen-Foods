@@ -13,7 +13,10 @@ export default function EnquiryForm({ children, kind, submitLabel, onSuccess }) 
     sending.current = true;
     setState('sending');
     try {
-      await submitToWix(enquirySubmission(kind, fields));
+      if (kind === 'general') {
+        const response = await fetch('/general-enquiry.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(fields)), signal: AbortSignal.timeout(15000) });
+        if (!response.ok) throw new Error('Enquiry could not be saved.');
+      } else await submitToWix(enquirySubmission(kind, fields));
       form.reset();
       setState('idle');
       onSuccess(kind === 'distributor' ? 'Thank you! We received your distributor enquiry.' : 'Thank you! We received your enquiry.');
