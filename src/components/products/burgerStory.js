@@ -11,7 +11,7 @@ export function initBurgerStory(root) {
     const w = canvas.width, h = canvas.height;
     const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
     const background = ctx.createLinearGradient(0, 0, w, h);
-    background.addColorStop(0, '#206040'); background.addColorStop(1, '#174c34');
+    background.addColorStop(0, '#06343e'); background.addColorStop(1, '#020f14');
     ctx.fillStyle = background; ctx.fillRect(0, 0, w, h);
     ctx.drawImage(img, (w - img.naturalWidth * scale) / 2, (h - img.naturalHeight * scale) / 2, img.naturalWidth * scale, img.naturalHeight * scale);
     painted = index;

@@ -16,7 +16,8 @@ export default function About() {
     metricsEyebrow="GOOD THINGS, ADDING UP"
     metrics={[
       { value: '13+', label: 'years of food know-how' },
-      { value: '45+', label: 'cities reached' },
+      { value: '45+', label: 'indian cities' },
+      { value: '5+', label: 'export countries' },
       { value: '100%', label: 'care in every step' },
       { value: '2', label: 'brands, one promise' },
     ]}

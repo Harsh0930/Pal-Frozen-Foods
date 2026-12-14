@@ -12,20 +12,18 @@ body.burger-standalone { margin: 0; background: #171717; color: white; font-fami
 @media (prefers-reduced-motion: reduce) { .burger-story { height: 100vh; } }
 
 /* Integrated product story */
-.burger-story-feature { color: #fff; background: linear-gradient(110deg, #206040, #174c34); }
+.burger-story-feature { color: #fff; background: linear-gradient(110deg, #06343e, #020f14); }
 .burger-story-feature .burger-story-pin { isolation: isolate; }
-.burger-story-feature .burger-story-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(23,76,52,1) 0%, rgba(23,76,52,.65) 10%, transparent 27%), linear-gradient(90deg, rgba(12,53,35,.68), rgba(12,53,35,.08) 62%, rgba(12,53,35,.12)), linear-gradient(0deg, rgba(12,53,35,.8), transparent 35%); }
-.burger-story-kicker i { display: inline-block; width: 6px; height: 6px; margin: 0 9px 2px; border-radius: 50%; background: #c2e76f; }
+.burger-story-feature .burger-story-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #020f14 0%, rgba(2,15,20,.65) 10%, transparent 27%), linear-gradient(90deg, rgba(2,25,31,.68), rgba(2,25,31,.08) 62%, rgba(2,25,31,.12)), linear-gradient(0deg, rgba(2,25,31,.8), transparent 35%); }
+.burger-story-kicker i { display: inline-block; width: 6px; height: 6px; margin: 0 9px 2px; border-radius: 50%; background: #8ad0dc; }
 .burger-story-feature .burger-story-copy { left: 7%; bottom: 18%; max-width: 34rem; text-shadow: 0 2px 20px rgba(0,0,0,.4); }
-.burger-story-feature .burger-story-kicker { display: inline-flex; align-items: center; gap: 10px; color: #cce99b; font-size: 10px; font-weight: 700; letter-spacing: .17em; }
-.burger-story-feature .burger-story-kicker i { margin: 0; box-shadow: 0 0 0 5px rgba(194,231,111,.15); }
+.burger-story-feature .burger-story-kicker { display: inline-flex; align-items: center; gap: 10px; color: #8ad0dc; font-size: 10px; font-weight: 700; letter-spacing: .17em; }
+.burger-story-feature .burger-story-kicker i { margin: 0; box-shadow: 0 0 0 5px rgba(138,208,220,.15); }
 .burger-story-feature .burger-story-copy h2 { margin: 1.1rem 0 1.25rem; color: #fff; font-family: var(--brand-display, "Eczar", serif); font-size: clamp(3rem, 6vw, 6rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.02; }
-.burger-story-feature .burger-story-copy h2 em { color: #d2eba8; font-family: var(--brand-display, "Eczar", serif); font-weight: 400; letter-spacing: -.045em; }
+.burger-story-feature .burger-story-copy h2 em { color: #8ad0dc; font-family: var(--brand-display, "Outfit", sans-serif); font-weight: 400; letter-spacing: -.045em; }
 .burger-story-feature .burger-story-copy p { max-width: 22rem; color: rgba(255,255,255,.82); font-size: clamp(.9rem, 1.2vw, 1.05rem); line-height: 1.6; }
 @media (max-width: 700px) {
   .burger-story-feature .burger-story-copy { left: 7%; right: 7%; bottom: 7%; }
   .burger-story-feature .burger-story-copy h2 { font-size: clamp(2.9rem, 12vw, 4.5rem); }
-  .burger-story-feature .burger-story-shade { background: linear-gradient(180deg, #174c34 0%, rgba(23,76,52,.15) 27%, transparent 40%), linear-gradient(0deg, rgba(23,76,52,.96), rgba(23,76,52,.15) 35%, transparent 55%); }
+  .burger-story-feature .burger-story-shade { background: linear-gradient(180deg, #020f14 0%, rgba(2,15,20,.15) 27%, transparent 40%), linear-gradient(0deg, rgba(2,25,31,.96), rgba(2,25,31,.15) 35%, transparent 55%); }
 }
-.products-pal-fresh .products-hero::before, .products-pal-fresh .products-hero::after { mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); }
-.products-pal-fresh .products-hero { background: linear-gradient(180deg, transparent 55%, #174c34 100%), radial-gradient(ellipse at 79% 45%,rgba(var(--green-rgb),.18),transparent 27%),linear-gradient(110deg,var(--forest),var(--forest-deep)); }

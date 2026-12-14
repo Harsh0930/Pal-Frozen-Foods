@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import ArrowDownwardRounded from '@mui/icons-material/ArrowDownwardRounded';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import AcUnitRounded from '@mui/icons-material/AcUnitRounded';
 import ArrowOutwardRounded from '@mui/icons-material/ArrowOutwardRounded';
@@ -10,10 +9,8 @@ import ViewCarouselOutlined from '@mui/icons-material/ViewCarouselOutlined';
 import { isBrand } from '../data/brands.js';
 import { productFilters } from '../data/productFilters.js';
 import { useBrand } from '../context/BrandThemeContext.jsx';
-import BrandLogo from '../components/common/BrandLogo.jsx';
 import BrandToggle from '../components/products/BrandToggle.jsx';
 import ProductCarousel from '../components/products/ProductCarousel.jsx';
-import MomoStory from '../components/products/MomoStory.jsx';
 import BurgerStory from '../components/products/BurgerStory.jsx';
 import '../styles/pal-fresh-hero.css';
 import ProductDialog from '../components/products/ProductDialog.jsx';
@@ -80,12 +77,22 @@ export default function ProductsPage({ range }) {
           <div className="fresh-range-label"><span>EXPLORE OUR RANGE</span><strong>Everyday goodness.</strong></div>
         </div>
       </div>
-    </section> : <section className="products-hero">
-      <div className="products-hero-copy"><span className="eyebrow">A GOOD PLACE TO START</span><h1 ref={brandHeading} tabIndex={-1}>{range ? <>{range === 'frozzo' ? 'Frozzo' : 'Pal Fresh'}<br /><em>{range === 'frozzo' ? 'Frozen snacks' : 'Frozen vegetables'}</em></> : <>Meet your<br /><em>new favourites.</em></>}</h1><p>Good things for the everyday, the together, and everything in between.</p><a className="products-hero-action" href="#catalog">Browse the range <span aria-hidden="true" className="inline-icon"><ArrowDownwardRounded fontSize="inherit" /></span></a></div>
-      <div className="products-hero-deco"><BrandLogo brand={brand} className="products-hero-logo" /><small>{brand === 'pal-fresh' ? 'NATURE, READY WHEN YOU ARE' : 'GOOD TIMES, STRAIGHT FROM THE FREEZER'}</small></div>
+    </section> : <section className="fresh-range-hero frozzo-range-hero">
+      <div className="fresh-range-inner">
+        <div className="fresh-range-copy">
+          <span className="fresh-range-eyebrow"><i /> FROZEN SNACKS, READY FOR YOUR MOMENT</span>
+          <h1 ref={brandHeading} tabIndex={-1}>Frozzo.<br /><em>Bring on the good times.</em></h1>
+          <p>Discover snacks to share, savour and enjoy whenever the moment calls.</p>
+          <a href="#catalog" className="fresh-range-action">Explore the range <span aria-hidden="true">↗</span></a>
+          <div className="fresh-range-caption"><span>FROZZO</span><i /><span>FROZEN SNACKS</span></div>
+        </div>
+        <div className="fresh-range-art">
+          <div className="fresh-range-image"><img src="/frozzo-products/thumbnails/veggie%20patty.webp" alt="Frozzo veggie patty" fetchPriority="high" /></div>
+          <div className="fresh-range-label"><span>EXPLORE OUR RANGE</span><strong>Made for sharing.</strong></div>
+        </div>
+      </div>
     </section>}
-    {brand === 'pal-fresh' && <BurgerStory />}
-    {range === 'frozzo' && <MomoStory />}
+    {range === 'frozzo' && <BurgerStory />}
     <div className="catalog" id="catalog">
       <div className="catalog-switch"><BrandToggle brand={brand} onChange={switchBrand} /><span>Two little worlds, one very good freezer.</span></div>
       <section className="catalog-intro">

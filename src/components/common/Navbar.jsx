@@ -85,7 +85,7 @@ export default function Navbar() {
         ) : isExternalLink(item.href) ? (
           <a key={item.href} href={item.href} className="nav-link">{item.label}</a>
         ) : (
-          <NavLink key={item.href} to={item.href} className={({ isActive }) => `${isActive ? 'active ' : ''}nav-link`} end>
+          <NavLink key={item.href} to={item.href} className={({ isActive }) => `${isActive || (item.href === '/products' && (location.pathname === '/products' || location.pathname.startsWith('/products/'))) ? 'active ' : ''}nav-link`} end>
             {item.label}
           </NavLink>
         ))}
