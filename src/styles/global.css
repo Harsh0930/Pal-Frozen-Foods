@@ -98,8 +98,9 @@ html[data-brand="frozzo"] .mobile-partner:hover { background: var(--lime-hover);
 .home-hero { position: relative; isolation: isolate; display: flex; align-items: center; min-height: min(760px,calc(100svh - 80px)); padding: clamp(36px,5vw,76px) max(6.6vw,24px); overflow: hidden; background: #17251d; color: #fff; }
 .home-hero-background { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
 .home-hero-background-slide, .home-hero-background-slide picture, .home-hero-background-slide img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.home-hero-background-slide img { object-fit: cover; object-position: center; }
-.home-hero .hero-overlay { position: absolute; z-index: 0; inset: 0; background: linear-gradient(90deg,rgba(var(--hero-shade-rgb),.88) 0%,rgba(var(--hero-shade-rgb),.72) 42%,rgba(var(--hero-shade-rgb),.16) 100%),linear-gradient(0deg,rgba(var(--hero-shade-rgb),.32),transparent 48%); }
+.home-hero-background-slide img { width: 100%; height: auto; object-fit: initial; object-position: center; }
+.home-page .home-hero { min-height: 0; aspect-ratio: 8 / 5; }
+.home-hero .hero-overlay { position: absolute; z-index: 0; inset: 0; background: linear-gradient(90deg, rgba(12,55,35,.48), rgba(23,76,52,.2) 45%, transparent 100%); pointer-events: none; }
 .home-hero .home-hero-copy { max-width: 650px; }
 .home-hero::before { position: absolute; z-index: -1; right: 10%; bottom: -240px; width: 490px; height: 490px; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; content: ""; }
 .home-hero-copy { position: relative; z-index: 1; width: 100%; max-width: 650px; margin: 0; }

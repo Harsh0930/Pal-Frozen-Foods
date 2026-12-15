@@ -7,7 +7,7 @@ import { useBrand } from '../../context/BrandThemeContext.jsx';
 import './BrandRibbons.css';
 
 const ranges = [
-  { id: 'pal-fresh', name: 'PAL FRESH', phrase: 'FARM TO FREEZER', action: 'Explore vegetables', Icon: SpaOutlined },
+  { id: 'pal-fresh', name: 'PAL FRESH', phrase: 'FROM OUR FARMS TO YOUR FREEZER', action: 'Explore vegetables', Icon: SpaOutlined },
   { id: 'frozzo', name: 'FROZZO', phrase: 'GOOD TIMES, MADE EASY', action: 'Explore snacks', Icon: AcUnitRounded },
 ];
 

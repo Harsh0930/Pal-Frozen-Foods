@@ -52,8 +52,8 @@ const heroBrands = [
     descriptor: 'FARM TO FREEZER',
     title: 'Everyday goodness.',
     slides: [
-      { image: '/images/pal-fresh-home-hero.webp', mobileImage: '/images/pal-fresh-home-hero-mobile.webp' },
-      { image: imageUrl('photo-1518843875459-f738682238a6', 1800) },
+      { image: '/images/Header%20Image%20Pal%20fresh_01.jpg' },
+      { image: '/images/PAL%20FRESH%20HEADER%20IMAGE%20-02.jpg' },
     ],
     alt: 'A vibrant bowl of fresh vegetables',
   },
@@ -64,8 +64,8 @@ const heroBrands = [
     descriptor: 'READY TO COOK',
     title: 'Good times, made easy.',
     slides: [
-      { image: '/images/frozzo-home-hero.webp', mobileImage: '/images/frozzo-home-hero-mobile.webp' },
-      { image: imageUrl('photo-1573080496219-bb080dd4f877', 1800) },
+      { image: '/images/FROZZO%20HEADER%20IMAGE_.jpg' },
+      { image: '/images/FROZZO%20HEADER%20IMAGE%20-02.jpg' },
     ],
     alt: 'Golden crispy potato snacks ready to share',
   },
@@ -99,12 +99,11 @@ export default function Home() {
           <motion.div
             key={`${activeHero.key}-${heroSlideIndex}`}
             className="home-hero-background-slide"
-            initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 1.035 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={prefersReducedMotion ? { duration: 0 } : {
               opacity: { duration: 1.6, ease: 'easeInOut' },
-              scale: { duration: 7.5, ease: 'linear' },
             }}
           >
             <picture>
@@ -113,7 +112,7 @@ export default function Home() {
                 <source type="image/avif" media="(min-width: 601px)" srcSet={activeBackground.image.replace('.webp', '.avif')} />
               </>}
               {activeBackground.mobileImage && <source media="(max-width: 600px)" srcSet={activeBackground.mobileImage} />}
-              <img src={activeBackground.image} alt="" fetchpriority="high" />
+              <img src={activeBackground.image} alt="" fetchPriority="high" />
             </picture>
           </motion.div>
         </AnimatePresence>
